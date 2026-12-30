@@ -1,0 +1,389 @@
+<div class="h-screen w-screen overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-slate-50 text-slate-900">
+    <!-- Left Hero & Animated SVG Panel (Desktop only) -->
+    <aside
+        class="hidden lg:flex relative overflow-hidden bg-slate-950 text-white px-8 xl:px-12 py-8 flex-col justify-between min-h-0">
+        <!-- Subtle Radial Glows & Grid Pattern -->
+        <div class="absolute inset-0 opacity-[0.07] pointer-events-none" style="
+            background-image: linear-gradient(to right, #94a3b8 1px, transparent 1px),
+              linear-gradient(to bottom, #94a3b8 1px, transparent 1px);
+            background-size: 36px 36px;
+          "></div>
+        <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-indigo-600/25 blur-3xl pointer-events-none">
+        </div>
+        <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-sky-500/15 blur-3xl pointer-events-none">
+        </div>
+
+        <!-- Brand Logo -->
+        <div class="relative z-10 flex items-center gap-3 shrink-0">
+            <div
+                class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-900/40 border border-indigo-400/30">
+                <mat-icon class="text-[22px]! w-[22px]! h-[22px]!">hub</mat-icon>
+            </div>
+            <div class="leading-tight">
+                <span class="block text-lg font-bold tracking-tight text-white">WorkPulse</span>
+                <span class="block text-xs font-medium text-indigo-200/80">Employee Management</span>
+            </div>
+        </div>
+
+        <!-- Headline + Animated SVG Illustration -->
+        <div class="relative z-10 flex-1 min-h-0 flex flex-col justify-center gap-5 my-4">
+            <div class="max-w-md space-y-2 shrink-0">
+                <h1 class="text-3xl xl:text-4xl font-bold tracking-tight text-white leading-tight m-0">
+                    Build a connected workplace in minutes.
+                </h1>
+                <p class="text-sm xl:text-base text-slate-300 leading-relaxed m-0">
+                    Onboard your team, automate leave approvals, and keep everyone aligned inside one modern HR
+                    workspace.
+                </p>
+            </div>
+
+            <!-- Custom Animated SVG: Team Onboarding & Connected Employee Nodes -->
+            <div class="w-full max-w-lg flex items-center justify-center min-h-0">
+                <svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    class="w-full max-h-[38vh] h-auto drop-shadow-2xl" role="img"
+                    aria-label="Animated WorkPulse team onboarding and connected employee nodes illustration">
+                    <defs>
+                        <linearGradient id="wpAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#38bdf8" />
+                        </linearGradient>
+                        <linearGradient id="wpCard" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#1e293b" stop-opacity="0.96" />
+                            <stop offset="100%" stop-color="#0f172a" stop-opacity="0.96" />
+                        </linearGradient>
+                        <filter id="wpGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="5" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- Rotating Orbital Rings -->
+                    <g class="orbit-slow" style="transform-origin: 240px 150px;">
+                        <circle cx="240" cy="150" r="114" stroke="#4f46e5" stroke-opacity="0.28" stroke-width="1.2"
+                            stroke-dasharray="6 8" />
+                    </g>
+                    <g class="orbit-reverse" style="transform-origin: 240px 150px;">
+                        <circle cx="240" cy="150" r="78" stroke="#38bdf8" stroke-opacity="0.26" stroke-width="1.2"
+                            stroke-dasharray="4 6" />
+                    </g>
+
+                    <!-- Animated Connection Lines -->
+                    <path d="M112 82 Q176 108 240 150" stroke="url(#wpAccent)" stroke-width="2" stroke-dasharray="7 7"
+                        class="dash-flow" stroke-linecap="round" />
+                    <path d="M368 82 Q304 108 240 150" stroke="url(#wpAccent)" stroke-width="2" stroke-dasharray="7 7"
+                        class="dash-flow-delayed" stroke-linecap="round" />
+                    <path d="M112 220 Q176 190 240 150" stroke="#818cf8" stroke-width="2" stroke-dasharray="6 6"
+                        class="dash-flow" stroke-linecap="round" />
+                    <path d="M368 220 Q304 190 240 150" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 6"
+                        class="dash-flow-delayed" stroke-linecap="round" />
+
+                    <!-- Central Pulsing Workspace Hub -->
+                    <g filter="url(#wpGlow)">
+                        <circle cx="240" cy="150" r="38" fill="#4f46e5" fill-opacity="0.22" class="pulse-ring"
+                            style="transform-origin: 240px 150px;" />
+                        <circle cx="240" cy="150" r="26" fill="url(#wpAccent)" />
+                        <circle cx="240" cy="150" r="21" fill="#0f172a" fill-opacity="0.2" stroke="#ffffff"
+                            stroke-opacity="0.35" stroke-width="1.2" />
+                        <!-- User-Add / Onboarding Icon -->
+                        <circle cx="238" cy="144" r="4.5" fill="#ffffff" />
+                        <path d="M229.5 158 C229.5 153 233.2 150.5 238 150.5 C242.8 150.5 246.5 153 246.5 158"
+                            stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                        <line x1="250" y1="143" x2="250" y2="151" stroke="#e0e7ff" stroke-width="2"
+                            stroke-linecap="round" />
+                        <line x1="246" y1="147" x2="254" y2="147" stroke="#e0e7ff" stroke-width="2"
+                            stroke-linecap="round" />
+                    </g>
+
+                    <!-- Floating Card 1: Top-Left New Hire Onboarding -->
+                    <g class="float-a">
+                        <rect x="24" y="42" width="144" height="62" rx="14" fill="url(#wpCard)" stroke="#334155"
+                            stroke-width="1.2" />
+                        <circle cx="50" cy="73" r="14" fill="#6366f1" fill-opacity="0.2" />
+                        <path d="M44.5 73 L48.5 77 L56 69" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <text x="72" y="68" fill="#94a3b8" font-size="9" font-family="system-ui, sans-serif"
+                            font-weight="600">ONBOARDING</text>
+                        <text x="72" y="85" fill="#f8fafc" font-size="13.5" font-family="system-ui, sans-serif"
+                            font-weight="700">12 New Hires</text>
+                        <circle cx="152" cy="57" r="3.5" fill="#34d399" class="pulse-dot" />
+                    </g>
+
+                    <!-- Floating Card 2: Top-Right Connected Teams -->
+                    <g class="float-b">
+                        <rect x="312" y="42" width="144" height="62" rx="14" fill="url(#wpCard)" stroke="#334155"
+                            stroke-width="1.2" />
+                        <text x="328" y="63" fill="#94a3b8" font-size="9" font-family="system-ui, sans-serif"
+                            font-weight="600">DEPARTMENTS</text>
+                        <circle cx="338" cy="83" r="9.5" fill="#6366f1" stroke="#0f172a" stroke-width="2" />
+                        <circle cx="353" cy="83" r="9.5" fill="#38bdf8" stroke="#0f172a" stroke-width="2" />
+                        <circle cx="368" cy="83" r="9.5" fill="#a855f7" stroke="#0f172a" stroke-width="2" />
+                        <circle cx="383" cy="83" r="9.5" fill="#10b981" stroke="#0f172a" stroke-width="2" />
+                        <text x="401" y="87" fill="#e2e8f0" font-size="12" font-family="system-ui, sans-serif"
+                            font-weight="700">8 Active</text>
+                    </g>
+
+                    <!-- Floating Card 3: Bottom-Left Role Permissions -->
+                    <g class="float-b">
+                        <rect x="24" y="194" width="144" height="62" rx="14" fill="url(#wpCard)" stroke="#334155"
+                            stroke-width="1.2" />
+                        <text x="40" y="214" fill="#94a3b8" font-size="9" font-family="system-ui, sans-serif"
+                            font-weight="600">ACCESS CONTROL</text>
+                        <rect x="40" y="224" width="54" height="18" rx="9" fill="#4f46e5" fill-opacity="0.28"
+                            stroke="#6366f1" stroke-opacity="0.45" />
+                        <text x="67" y="236.5" text-anchor="middle" fill="#c7d2fe" font-size="9"
+                            font-family="system-ui, sans-serif" font-weight="600">HR Admin</text>
+                        <rect x="100" y="224" width="52" height="18" rx="9" fill="#0ea5e9" fill-opacity="0.22"
+                            stroke="#38bdf8" stroke-opacity="0.4" />
+                        <text x="126" y="236.5" text-anchor="middle" fill="#bae6fd" font-size="9"
+                            font-family="system-ui, sans-serif" font-weight="600">Manager</text>
+                    </g>
+
+                    <!-- Floating Card 4: Bottom-Right Leave Automation -->
+                    <g class="float-a">
+                        <rect x="312" y="194" width="144" height="62" rx="14" fill="url(#wpCard)" stroke="#334155"
+                            stroke-width="1.2" />
+                        <text x="328" y="214" fill="#94a3b8" font-size="9" font-family="system-ui, sans-serif"
+                            font-weight="600">LEAVE TRACKING</text>
+                        <rect x="328" y="225" width="112" height="7" rx="3.5" fill="#1e293b" />
+                        <rect x="328" y="225" width="88" height="7" rx="3.5" fill="url(#wpAccent)" />
+                        <text x="328" y="246" fill="#cbd5e1" font-size="9.5" font-family="system-ui, sans-serif"
+                            font-weight="600">98% Auto-approved</text>
+                    </g>
+
+                    <!-- Accent Nodes -->
+                    <circle cx="176" cy="108" r="3" fill="#818cf8" class="pulse-dot" />
+                    <circle cx="304" cy="108" r="3" fill="#38bdf8" class="pulse-dot-delayed" />
+                    <circle cx="176" cy="192" r="2.5" fill="#a5b4fc" class="pulse-dot-delayed" />
+                    <circle cx="304" cy="192" r="2.5" fill="#34d399" class="pulse-dot" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Compact Feature Highlights -->
+        <div
+            class="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300 border-t border-white/10 pt-4 shrink-0">
+            <div class="flex items-center gap-1.5">
+                <mat-icon class="text-[16px]! w-4! h-4! text-emerald-400!">rocket_launch</mat-icon>
+                <span>Instant onboarding</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <mat-icon class="text-[16px]! w-4! h-4! text-indigo-300!">verified_user</mat-icon>
+                <span>Role-based access</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <mat-icon class="text-[16px]! w-4! h-4! text-sky-300!">event_available</mat-icon>
+                <span>Automated leave tracking</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="flex items-center justify-center bg-white px-5 py-4 sm:px-8 lg:px-10 h-full overflow-hidden">
+        <div class="w-full max-w-md space-y-3.5">
+            <!-- Mobile-only Brand Header -->
+            <div class="flex lg:hidden items-center gap-2.5 pb-1">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+                    <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">hub</mat-icon>
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-base font-bold tracking-tight text-slate-900">WorkPulse</span>
+                    <span class="block text-[11px] font-medium text-slate-500">Employee Management</span>
+                </div>
+            </div>
+
+            <!-- Header -->
+            <div class="space-y-1">
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900 m-0">Create your account</h2>
+                <p class="text-sm text-slate-500 m-0">
+                    Start managing your team with WorkPulse in under 2 minutes.
+                </p>
+            </div>
+
+            <!-- SSO Buttons Row -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <button mat-stroked-button type="button"
+                    class="h-10! rounded-xl! border-slate-200! text-slate-700! text-xs! sm:text-sm! font-medium! hover:bg-slate-50!"
+                    (click)="onSsoSignup('Google')">
+                    <span class="inline-flex items-center gap-2">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
+                            <path fill="#EA4335"
+                                d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z" />
+                        </svg>
+                        <span>Google</span>
+                    </span>
+                </button>
+
+                <button mat-stroked-button type="button"
+                    class="h-10! rounded-xl! border-slate-200! text-slate-700! text-xs! sm:text-sm! font-medium! hover:bg-slate-50!"
+                    (click)="onSsoSignup('Microsoft')">
+                    <span class="inline-flex items-center gap-2">
+                        <svg viewBox="0 0 23 23" class="w-4 h-4 shrink-0" aria-hidden="true">
+                            <rect x="1" y="1" width="10" height="10" fill="#F25022" />
+                            <rect x="12" y="1" width="10" height="10" fill="#7FBA00" />
+                            <rect x="1" y="12" width="10" height="10" fill="#00A4EF" />
+                            <rect x="12" y="12" width="10" height="10" fill="#FFB900" />
+                        </svg>
+                        <span>Microsoft</span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Divider -->
+            <div class="relative flex items-center">
+                <mat-divider class="flex-1"></mat-divider>
+                <span class="px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    or sign up with email
+                </span>
+                <mat-divider class="flex-1"></mat-divider>
+            </div>
+
+            <!-- Reactive Signup Form -->
+            <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="space-y-3" novalidate>
+                <!-- Row 1: Full Name & Company -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
+                        <mat-label>Full Name</mat-label>
+                        <mat-icon matPrefix
+                            class="text-slate-400! text-[18px]! w-[18px]! h-[18px]! mr-1.5">person_outline</mat-icon>
+                        <input matInput type="text" formControlName="fullName" placeholder="Ananya Rao"
+                            autocomplete="name" />
+                        @if (signupForm.controls.fullName.hasError('required') && signupForm.controls.fullName.touched)
+                        {
+                        <mat-error>Name is required.</mat-error>
+                        }
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
+                        <mat-label>Company Name</mat-label>
+                        <mat-icon matPrefix
+                            class="text-slate-400! text-[18px]! w-[18px]! h-[18px]! mr-1.5">business</mat-icon>
+                        <input matInput type="text" formControlName="companyName" placeholder="Acme Corp"
+                            autocomplete="organization" />
+                        @if (signupForm.controls.companyName.hasError('required') &&
+                        signupForm.controls.companyName.touched) {
+                        <mat-error>Company is required.</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+
+                <!-- Row 2: Work Email -->
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
+                    <mat-label>Work Email</mat-label>
+                    <mat-icon matPrefix
+                        class="text-slate-400! text-[18px]! w-[18px]! h-[18px]! mr-1.5">mail_outline</mat-icon>
+                    <input matInput type="email" formControlName="email" placeholder="you@company.com"
+                        autocomplete="email" />
+                    @if (signupForm.controls.email.hasError('required') && signupForm.controls.email.touched) {
+                    <mat-error>Work email is required.</mat-error>
+                    } @else if (signupForm.controls.email.hasError('email') && signupForm.controls.email.touched) {
+                    <mat-error>Enter a valid email address.</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- Row 3: Password & Confirm Password -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
+                        <mat-label>Password</mat-label>
+                        <mat-icon matPrefix
+                            class="text-slate-400! text-[18px]! w-[18px]! h-[18px]! mr-1.5">lock_outline</mat-icon>
+                        <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password"
+                            placeholder="Min 6 chars" autocomplete="new-password" />
+                        <button mat-icon-button matSuffix type="button" (click)="togglePassword()"
+                            [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'"
+                            class="text-slate-400! hover:text-slate-700!">
+                            <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">{{ hidePassword() ? 'visibility' :
+                                'visibility_off' }}</mat-icon>
+                        </button>
+                        @if (signupForm.controls.password.hasError('required') && signupForm.controls.password.touched)
+                        {
+                        <mat-error>Password is required.</mat-error>
+                        } @else if (signupForm.controls.password.hasError('minlength') &&
+                        signupForm.controls.password.touched) {
+                        <mat-error>Min 6 characters.</mat-error>
+                        }
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full compact-field">
+                        <mat-label>Confirm Password</mat-label>
+                        <mat-icon matPrefix
+                            class="text-slate-400! text-[18px]! w-[18px]! h-[18px]! mr-1.5">verified_user</mat-icon>
+                        <input matInput [type]="hideConfirmPassword() ? 'password' : 'text'"
+                            formControlName="confirmPassword" placeholder="Repeat password"
+                            autocomplete="new-password" />
+                        <button mat-icon-button matSuffix type="button" (click)="toggleConfirmPassword()"
+                            [attr.aria-label]="hideConfirmPassword() ? 'Show confirm password' : 'Hide confirm password'"
+                            class="text-slate-400! hover:text-slate-700!">
+                            <mat-icon class="text-[18px]! w-[18px]! h-[18px]!">{{ hideConfirmPassword() ? 'visibility' :
+                                'visibility_off' }}</mat-icon>
+                        </button>
+                        @if (signupForm.controls.confirmPassword.hasError('required') &&
+                        signupForm.controls.confirmPassword.touched) {
+                        <mat-error>Please confirm.</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+
+                <!-- Cross-field Password Mismatch Hint -->
+                @if (
+                signupForm.hasError('passwordMismatch') &&
+                signupForm.controls.confirmPassword.touched
+                ) {
+                <p class="text-xs text-rose-600 font-medium m-0 flex items-center gap-1">
+                    <mat-icon class="text-[14px]! w-3.5! h-3.5!">error_outline</mat-icon>
+                    <span>Passwords do not match.</span>
+                </p>
+                }
+
+                <!-- Terms & Privacy Checkbox -->
+                <div class="pt-0.5">
+                    <mat-checkbox formControlName="acceptTerms" color="primary" class="text-xs text-slate-600">
+                        I agree to the
+                        <button type="button"
+                            class="text-indigo-600 font-semibold hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                            (click)="openInfo('Terms of Service')">
+                            Terms
+                        </button>
+                        and
+                        <button type="button"
+                            class="text-indigo-600 font-semibold hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                            (click)="openInfo('Privacy Policy')">
+                            Privacy Policy
+                        </button>
+                    </mat-checkbox>
+                    @if (signupForm.controls.acceptTerms.invalid && signupForm.controls.acceptTerms.touched) {
+                    <p class="text-xs text-rose-600 font-medium m-0 mt-0.5 ml-2">
+                        You must accept the terms to continue.
+                    </p>
+                    }
+                </div>
+
+                <!-- Primary Submit Button -->
+                <button mat-flat-button type="submit" [disabled]="isSubmitting()"
+                    class="w-full h-11! rounded-xl! text-sm! font-semibold! bg-indigo-600! text-white! hover:bg-indigo-700! disabled:opacity-70! transition-colors shadow-sm">
+                    @if (isSubmitting()) {
+                    <span class="inline-flex items-center gap-2">
+                        <mat-progress-spinner mode="indeterminate" diameter="18" strokeWidth="2.5"
+                            class="white-spinner"></mat-progress-spinner>
+                        <span>Creating account...</span>
+                    </span>
+                    } @else {
+                    <span>Create Account</span>
+                    }
+                </button>
+            </form>
+
+            <!-- Footer Link -->
+            <p class="text-center text-sm text-slate-600 m-0 pt-1">
+                Already have an account?
+                <button type="button"
+                    class="font-semibold text-indigo-600 hover:text-indigo-700 bg-transparent border-0 cursor-pointer p-0 ml-1"
+                    (click)="onNavigateToLogin()">
+                    Log in
+                </button>
+            </p>
+        </div>
+    </main>
+</div>

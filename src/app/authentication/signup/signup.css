@@ -1,0 +1,124 @@
+:host {
+    display: block;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.compact-field ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.white-spinner ::ng-deep circle {
+    stroke: #ffffff !important;
+}
+
+/* Animated SVG Keyframes */
+@keyframes spinSlow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spinReverse {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes dashFlow {
+    from {
+        stroke-dashoffset: 28;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes floatSlow {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes pulseRing {
+
+    0%,
+    100% {
+        transform: scale(0.95);
+        opacity: 0.42;
+    }
+
+    50% {
+        transform: scale(1.18);
+        opacity: 0.14;
+    }
+}
+
+@keyframes pulseDot {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+.orbit-slow {
+    animation: spinSlow 28s linear infinite;
+}
+
+.orbit-reverse {
+    animation: spinReverse 20s linear infinite;
+}
+
+.dash-flow {
+    animation: dashFlow 1.8s linear infinite;
+}
+
+.dash-flow-delayed {
+    animation: dashFlow 1.8s linear infinite;
+    animation-delay: -0.9s;
+}
+
+.float-a {
+    animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.float-b {
+    animation: floatSlow 6.5s ease-in-out infinite;
+    animation-delay: -2s;
+}
+
+.pulse-ring {
+    animation: pulseRing 3s ease-in-out infinite;
+}
+
+.pulse-dot {
+    animation: pulseDot 2s ease-in-out infinite;
+}
+
+.pulse-dot-delayed {
+    animation: pulseDot 2s ease-in-out infinite;
+    animation-delay: -1s;
+}
