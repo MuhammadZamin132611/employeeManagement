@@ -3,6 +3,8 @@ import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Va
 import { MaterialModule } from '../../shared/material.module';
 import { NotificationService } from '../../services/notification-service';
 import { Router } from '@angular/router';
+import { LoginService } from '../../services/login-service';
+import { employeeLogin } from '../../shared/models/login.model';
 
 const passwordMatchValidator: ValidatorFn = (
   group: AbstractControl
@@ -30,6 +32,7 @@ export class Signup {
   readonly hideConfirmPassword = signal(true);
   readonly isSubmitting = signal(false);
   private router = inject(Router);
+  private loginService = inject(LoginService);
 
   readonly signupForm = this.fb.nonNullable.group(
     {
@@ -58,7 +61,23 @@ export class Signup {
       return;
     }
 
-    console.log(this.signupForm.value);
+    const formData = this.signupForm.value;
+    const data: employeeLogin = {
+      fullName: formData.fullName,
+      companyName: formData.companyName,
+      email: formData.email,
+      password: formData.password,
+      role: 'USER',
+      acceptTerms: formData.acceptTerms ?? false
+    };
+
+    this.loginService.createEmployee(data).subscribe({
+      next: (response: any) => {
+        this.notification.success('User created successfully.');
+      }, error: (err: any) => {
+        this.notification.error('Failed to creating employee id');
+      }
+    })
 
     this.isSubmitting.set(true);
     const { fullName, companyName } = this.signupForm.getRawValue();

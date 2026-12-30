@@ -2,6 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MaterialModule } from '../../shared/material.module';
 import { Router } from '@angular/router';
+import { LoginService } from '../../services/login-service';
+import { NotificationService } from '../../services/notification-service';
 
 @Component({
   imports: [MaterialModule, ReactiveFormsModule],
@@ -16,6 +18,8 @@ export class Login {
   readonly hidePassword = signal(true);
   readonly isSubmitting = signal(false);
   private router = inject(Router);
+  private loginService = inject(LoginService);
+  private notification = inject(NotificationService);
 
   readonly loginForm = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -33,18 +37,32 @@ export class Login {
       return;
     }
 
-    console.log(this.loginForm.value);
+    const { email, password } = this.loginForm.getRawValue();
+
+    this.loginService.login(email, password).subscribe({
+      next: (user: any) => {
+        if (user) {
+          localStorage.setItem('currentUser', JSON.stringify(user));
+          console.log('Login successful', user);
+          this.notification.success('Login successful');
+        } else {
+          this.notification.error('Invalid email or password.');
+        }
+      },
+      error: (err: any) => {
+        this.notification.error('Unable to connect to the server.', err);
+      }
+    })
 
     this.isSubmitting.set(true);
 
-    const { email } = this.loginForm.getRawValue();
     setTimeout(() => {
       this.isSubmitting.set(false);
 
     }, 1200);
   }
 
-  onSignup(){
+  onSignup() {
     this.router.navigate(['/signup']);
   }
 }
