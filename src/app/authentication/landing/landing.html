@@ -34,7 +34,7 @@
 
     <!-- Notifications Menu -->
     <mat-menu #notificationsMenu="matMenu">
-        <div class="px-4 py-2 border-b border-slate-100 min-w-[260px]">
+        <div class="px-4 py-2 border-b border-slate-100 min-w-65">
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 m-0">Notifications</p>
         </div>
         <button mat-menu-item >
@@ -205,8 +205,8 @@
 
                     <!-- Responsive Table Container -->
                     <div class="overflow-x-auto">
-                        <table mat-table [dataSource]="filteredEmployees()" class="w-full min-w-[640px]">
-                            <-- Employee Column -->
+                        <table mat-table [dataSource]="filteredEmployees()" class="w-full min-w-160">
+                            <!-- Employee Column -->
                                 <ng-container matColumnDef="employee">
                                     <th mat-header-cell *matHeaderCellDef
                                         class="text-xs font-semibold uppercase tracking-wider text-slate-500 bg-slate-50">
