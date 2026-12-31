@@ -54,6 +54,14 @@ export const adminRoutes: Routes = [
                     ),
                 data: { expectedRole: ['ADMIN'] },
             },
+            {
+                path: 'attendance',
+                loadComponent: () =>
+                    import('../admin/attendance/attendance').then(
+                        (m) => m.Attendance
+                    ),
+                data: { expectedRole: ['ADMIN'] },
+            },
         ],
     },
     { path: '**', redirectTo: '' },

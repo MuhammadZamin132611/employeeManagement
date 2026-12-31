@@ -108,5 +108,36 @@
       "id": "fx71JNImGsk"
     }
   ],
-  "$schema": "./node_modules/json-server/schema.json"
+  "attendance": [
+    {
+      "employeeId": "2jyb3LokS5s",
+      "employeeName": "Admin",
+      "date": "2026-12-31",
+      "checkIn": "19:59",
+      "checkOut": "19:59",
+      "status": "Late",
+      "notes": "Checked in after 09:30",
+      "id": "zIobn8m4YPk"
+    },
+    {
+      "id": "att-101",
+      "employeeId": "cQhkVCSwM3E",
+      "employeeName": "kadi",
+      "date": "2026-12-30",
+      "checkIn": "09:15",
+      "checkOut": "18:05",
+      "status": "Present",
+      "notes": "On time"
+    },
+    {
+      "id": "att-102",
+      "employeeId": "cQhkVCSwM3E",
+      "employeeName": "kadi",
+      "date": "2026-12-31",
+      "checkIn": "10:05",
+      "checkOut": "",
+      "status": "Late",
+      "notes": "Traffic delay"
+    }
+  ]
 }

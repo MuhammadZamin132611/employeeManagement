@@ -93,7 +93,7 @@ export const SIDE_MENU_ITEMS: MenuItem[] = [
     },
     {
         label: 'Attendance',
-        route: '/attendance',
+        route: '/admin/attendance',
         icon: 'fact_check',
         roles: ['ADMIN'],
         section: 'Management',
