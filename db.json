@@ -84,5 +84,29 @@
       "id": "DAEKNe7f9_I"
     }
   ],
+  "announcements": [
+    {
+      "employeeId": "2jyb3LokS5s",
+      "employeeName": "Admin",
+      "title": "Q2 Town Hall Meeting",
+      "category": "Meeting",
+      "priority": "High",
+      "date": "2026-12-16",
+      "message": "Please join the Q2 Town Hall this Friday at 7:00 PM in Conference Room A.",
+      "createdAt": "2026-12-31",
+      "id": "R1o48TfVnjg"
+    },
+    {
+      "employeeId": "9CeM8UTQas4",
+      "employeeName": "modh",
+      "title": "New Year Holiday Schedule",
+      "category": "Holiday",
+      "priority": "Low",
+      "date": "2027-01-01",
+      "message": "Office will remain closed on January 1st. Regular shifts resume on January 2nd.",
+      "createdAt": "2026-12-31",
+      "id": "fx71JNImGsk"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

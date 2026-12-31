@@ -21,6 +21,14 @@ export const employeeRoutes: Routes = [
                     import('../comonComponents/my-leaves/my-leaves')
                         .then((m) => m.MyLeaves),
                 data: { expectedRole: ['USER', 'ADMIN'] },
+            },
+            {
+                path: 'announcements',
+                loadComponent: () =>
+                    import('../comonComponents/announcements/announcements').then(
+                        (m) => m.Announcements
+                    ),
+                data: { expectedRole: ['ADMIN'] },
             }
         ]
     },

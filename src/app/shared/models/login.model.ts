@@ -123,9 +123,16 @@ export const SIDE_MENU_ITEMS: MenuItem[] = [
     },
     {
         label: 'Announcements',
-        route: '/announcements',
+        route: '/admin/announcements',
         icon: 'campaign',
-        roles: ['USER', 'ADMIN'],
+        roles: ['ADMIN'],
+        section: 'Personal',
+    },
+    {
+        label: 'Announcements',
+        route: '/user/announcements',
+        icon: 'campaign',
+        roles: ['USER'],
         section: 'Personal',
     },
     {
