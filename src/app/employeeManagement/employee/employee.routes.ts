@@ -13,14 +13,14 @@ export const employeeRoutes: Routes = [
                     import('./employee-dashboard/employee-dashboard').then(
                         m => m.EmployeeDashboard
                     ),
-                data: { expectedRole: ['ADMIN'] },
+                data: { expectedRole: ['USER'] },
             },
             {
                 path: 'my-leaves',
                 loadComponent: () =>
                     import('../comonComponents/my-leaves/my-leaves')
                         .then((m) => m.MyLeaves),
-                data: { expectedRole: ['USER', 'ADMIN'] },
+                data: { expectedRole: ['USER'] },
             },
             {
                 path: 'announcements',
@@ -28,7 +28,15 @@ export const employeeRoutes: Routes = [
                     import('../comonComponents/announcements/announcements').then(
                         (m) => m.Announcements
                     ),
-                data: { expectedRole: ['ADMIN'] },
+                data: { expectedRole: ['USER'] },
+            },
+            {
+                path: 'profile',
+                loadComponent: () =>
+                    import('../comonComponents/my-profile/my-profile').then(
+                        (m) => m.MyProfile
+                    ),
+                data: { expectedRole: ['USER'] },
             }
         ]
     },

@@ -38,14 +38,14 @@ export const adminRoutes: Routes = [
                     ),
                 data: { expectedRole: ['ADMIN'] },
             },
-            // {
-            //     path: 'profile',
-            //     loadComponent: () =>
-            //         import('../comonComponents/my-profile/my-profile').then(
-            //             (m) => m.MyProfile
-            //         ),
-            //     data: { expectedRole: ['ADMIN'] },
-            // }
+            {
+                path: 'profile',
+                loadComponent: () =>
+                    import('../comonComponents/my-profile/my-profile').then(
+                        (m) => m.MyProfile
+                    ),
+                data: { expectedRole: ['ADMIN'] },
+            }
         ],
     },
     { path: '**', redirectTo: '' },

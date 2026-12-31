@@ -28,4 +28,8 @@ export class EmployeeService {
     deleteEmployee(id: string) {
         return this.http.delete(`${this.apiUrl}/${id}`);
     }
+
+    updateProfile(id: string, payload: Partial<Employee>): Observable<Employee> {
+        return this.http.patch<Employee>(`${this.apiUrl}/${id}`, payload);
+    }
 }

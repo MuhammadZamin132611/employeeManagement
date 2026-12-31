@@ -137,9 +137,16 @@ export const SIDE_MENU_ITEMS: MenuItem[] = [
     },
     {
         label: 'My Profile',
-        route: '/profile',
+        route: '/admin/profile',
         icon: 'account_circle',
-        roles: ['USER', 'ADMIN'],
+        roles: ['ADMIN'],
+        section: 'Personal',
+    },
+    {
+        label: 'My Profile',
+        route: '/user/profile',
+        icon: 'account_circle',
+        roles: ['USER'],
         section: 'Personal',
     },
 
