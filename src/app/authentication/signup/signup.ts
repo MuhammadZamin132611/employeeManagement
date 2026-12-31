@@ -68,12 +68,18 @@ export class Signup {
       email: formData.email,
       password: formData.password,
       role: 'USER',
-      acceptTerms: formData.acceptTerms ?? false
+      acceptTerms: formData.acceptTerms ?? false,
+      active: true
     };
 
     this.loginService.createEmployee(data).subscribe({
-      next: (response: any) => {
+      next: (user: any) => {
         this.notification.success('User created successfully.');
+        if (user.role === 'ADMIN') {
+          this.router.navigate(['/admin-dashboard']);
+        } else {
+          this.router.navigate(['/user-dashboard']);
+        }
       }, error: (err: any) => {
         this.notification.error('Failed to creating employee id');
       }

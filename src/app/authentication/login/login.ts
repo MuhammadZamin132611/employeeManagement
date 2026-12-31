@@ -43,6 +43,11 @@ export class Login {
       next: (user: any) => {
         if (user) {
           localStorage.setItem('currentUser', JSON.stringify(user));
+          if (user.role === 'ADMIN') {
+            this.router.navigate(['/admin-dashboard']);
+          } else {
+            this.router.navigate(['/user-dashboard']);
+          }
           console.log('Login successful', user);
           this.notification.success('Login successful');
         } else {

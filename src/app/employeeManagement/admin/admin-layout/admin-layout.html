@@ -1,1 +1,18 @@
-<p>admin-layout works!</p>
+<mat-sidenav-container class="h-screen w-full bg-slate-50">
+    <!-- Separate Sidebar Component -->
+    <mat-sidenav #drawer [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()"
+        class="w-64! border-r-0! shadow-sm">
+        <app-sidebar (navigate)="onNavigate()" />
+    </mat-sidenav>
+
+    <!-- Main Content Area -->
+    <mat-sidenav-content class="flex flex-col">
+        <!-- Separate Header Component -->
+        <app-header (toggleSidebar)="drawer.toggle()" />
+
+        <!-- Active Route Page -->
+        <main class="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto">
+            <router-outlet />
+        </main>
+    </mat-sidenav-content>
+</mat-sidenav-container>

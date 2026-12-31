@@ -1,0 +1,80 @@
+<aside class="h-full w-64 bg-white border-r border-slate-200 flex flex-col">
+    <!-- Brand Header -->
+    <div class="h-16 px-5 flex items-center gap-2.5 border-b border-slate-200 shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+            <mat-icon class="text-white! text-[20px]! w-5! h-5!">bolt</mat-icon>
+        </div>
+        <div class="flex flex-col leading-tight overflow-hidden">
+            <span class="font-bold text-slate-900 text-base tracking-tight">WorkPulse</span>
+            <span class="text-[11px] text-slate-500 font-medium truncate">
+                {{ currentUser()?.companyName || 'Workspace' }}
+            </span>
+        </div>
+    </div>
+
+    <!-- Scrollable Navigation List -->
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        @for (group of menuGroups(); track group.title) {
+        <div>
+            <p class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                {{ group.title }}
+            </p>
+
+            <mat-nav-list class="p-0! space-y-1">
+                @for (item of group.items; track item.route) {
+                <a mat-list-item [routerLink]="item.route" routerLinkActive="bg-indigo-50! text-indigo-700!"
+                    [routerLinkActiveOptions]="{ exact: true }" (click)="onLinkClick()"
+                    class="rounded-lg! h-10! px-3! text-slate-600! hover:bg-slate-50! hover:text-indigo-600! transition-colors">
+                    <mat-icon matListItemIcon class="text-[20px]! w-5! h-5! mr-3! text-current!">
+                        {{ item.icon }}
+                    </mat-icon>
+
+                    <span matListItemTitle class="text-sm! font-medium! text-current!">
+                        {{ item.label }}
+                    </span>
+
+                    @if (item.badge) {
+                    <span matListItemMeta
+                        class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-indigo-100 text-indigo-700">
+                        {{ item.badge }}
+                    </span>
+                    }
+                </a>
+                }
+            </mat-nav-list>
+        </div>
+        }
+    </nav>
+
+    <mat-divider></mat-divider>
+
+    <!-- Bottom User Summary & Logout -->
+    @if (currentUser(); as user) {
+    <div class="p-3 bg-slate-50/70 shrink-0">
+        <!-- <div class="flex items-center gap-2.5 px-2 py-2 rounded-lg">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-white shrink-0"
+                [class]="user.role === 'ADMIN' ? 'bg-indigo-600' : 'bg-slate-700'">
+                {{ userInitial() }}
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-slate-800 truncate">{{ user.fullName }}</p>
+                <span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded mt-0.5" [class]="
+              user.role === 'ADMIN'
+                ? 'bg-amber-100 text-amber-800'
+                : 'bg-emerald-100 text-emerald-800'
+            ">
+                    {{ user.role }}
+                </span>
+            </div> 
+        </div>-->
+
+        <button mat-button (click)="logout()"
+            class="w-full! justify-start! text-red-600! hover:bg-red-50! rounded-lg! mt-1! h-9!">
+            <mat-icon class="mr-2! text-[18px]! w-4.5! h-4.5! text-red-600!">
+                logout
+            </mat-icon>
+            <span class="text-sm font-medium">Log out</span>
+        </button>
+    </div>
+    }
+</aside>
