@@ -66,9 +66,17 @@
                                 {{ getInitial(emp.fullName) }}
                             </div>
                             <div class="min-w-0">
-                                <p class="text-sm font-semibold text-slate-900 truncate">
-                                    {{ emp.fullName }}
-                                </p>
+                                <div class="flex items-center gap-2">
+                                    <p class="text-sm font-semibold text-slate-900 truncate">
+                                        {{ emp.fullName }}
+                                    </p>
+                                    @if (isCurrentUser(emp)) {
+                                    <span
+                                        class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-indigo-50 text-indigo-600 border border-indigo-200">
+                                        You
+                                    </span>
+                                    }
+                                </div>
                                 <p class="text-xs text-slate-500 truncate">{{ emp.email }}</p>
                             </div>
                         </div>
@@ -128,17 +136,26 @@
                     </th>
                     <td mat-cell *matCellDef="let emp" class="text-right!">
                         <div class="inline-flex items-center gap-2">
-                            <mat-slide-toggle [checked]="emp.isActive" (change)="onToggleActive(emp, $event.checked)"
-                                [matTooltip]="emp.isActive ? 'Set Inactive' : 'Set Active'" color="primary">
+                            <mat-slide-toggle [checked]="emp.isActive" [disabled]="isCurrentUser(emp)"
+                                (change)="onToggleActive(emp, $event.checked)" [matTooltip]="
+          isCurrentUser(emp)
+            ? 'You cannot deactivate your own account'
+            : emp.isActive ? 'Set Inactive' : 'Set Active'
+        " color="primary">
                             </mat-slide-toggle>
 
-                            <button mat-icon-button (click)="onDelete(emp)" matTooltip="Delete employee"
-                                class="text-red-600! hover:bg-red-50!" aria-label="Delete employee">
+                            <button mat-icon-button [disabled]="isCurrentUser(emp)" (click)="onDelete(emp)"
+                                [matTooltip]="
+          isCurrentUser(emp)
+            ? 'You cannot delete your own account'
+            : 'Delete employee'
+        " class="text-red-600! hover:bg-red-50! disabled:text-slate-300! disabled:cursor-not-allowed!"
+                                aria-label="Delete employee">
                                 <mat-icon class="text-[20px]! w-5! h-5!">delete_outline</mat-icon>
                             </button>
                         </div>
                     </td>
-                </ng-container>
+                </ng-container>>
 
                 <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-slate-50/80!"></tr>
                 <tr mat-row *matRowDef="let row; columns: displayedColumns"

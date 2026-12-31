@@ -1,24 +1,88 @@
 {
-    "employee": [
-        {
-            "fullName": "Admin",
-            "companyName": "willben",
-            "email": "admin@gmail.com",
-            "password": "123456",
-            "role": "ADMIN",
-            "acceptTerms": true,
-            "active": true,
-            "id": "2jyb3LokS5s"
-        },
-        {
-            "fullName": "modh",
-            "companyName": "willben",
-            "email": "mohd@gmail.com",
-            "password": "123456",
-            "role": "USER",
-            "acceptTerms": true,
-            "active": true,
-            "id": "9CeM8UTQas4"
-        }
-    ]
+  "employee": [
+    {
+      "fullName": "Admin",
+      "companyName": "willben",
+      "email": "admin@gmail.com",
+      "password": "123456",
+      "role": "ADMIN",
+      "acceptTerms": true,
+      "active": true,
+      "id": "2jyb3LokS5s"
+    },
+    {
+      "fullName": "modh",
+      "companyName": "willben",
+      "email": "mohd@gmail.com",
+      "password": "123456",
+      "role": "USER",
+      "acceptTerms": true,
+      "active": true,
+      "id": "9CeM8UTQas4",
+      "isActive": true
+    }
+  ],
+  "leaves": [
+    {
+      "id": "lv-101",
+      "employeeId": "9CeM8UTQas4",
+      "employeeName": "kadi",
+      "leaveType": "Casual Leave",
+      "startDate": "2027-01-05",
+      "endDate": "2027-01-06",
+      "days": 2,
+      "reason": "Family function",
+      "status": "Approved",
+      "appliedOn": "2026-12-28"
+    },
+    {
+      "id": "lv-102",
+      "employeeId": "2jyb3LokS5s",
+      "employeeName": "kadi",
+      "leaveType": "Sick Leave",
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-14",
+      "days": 1,
+      "reason": "Fever and rest",
+      "status": "Pending",
+      "appliedOn": "2026-12-30"
+    },
+    {
+      "employeeId": "2jyb3LokS5s",
+      "employeeName": "Admin",
+      "leaveType": "Unpaid Leave",
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-14",
+      "days": 3,
+      "reason": "Family Work",
+      "status": "Approved",
+      "appliedOn": "2026-12-31",
+      "id": "bAEJPSf83eE"
+    },
+    {
+      "employeeId": "2jyb3LokS5s",
+      "employeeName": "Admin",
+      "leaveType": "Sick Leave",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "days": 1,
+      "reason": "Sick Leave",
+      "status": "Rejected",
+      "appliedOn": "2026-12-31",
+      "id": "i4jtJspIkrA"
+    },
+    {
+      "employeeId": "2jyb3LokS5s",
+      "employeeName": "Admin",
+      "leaveType": "Unpaid Leave",
+      "startDate": "2027-01-04T18:30:00.000Z",
+      "endDate": "2027-01-05T18:30:00.000Z",
+      "days": 2,
+      "reason": "fever and reset",
+      "status": "Pending",
+      "appliedOn": "2026-12-31",
+      "id": "DAEKNe7f9_I"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

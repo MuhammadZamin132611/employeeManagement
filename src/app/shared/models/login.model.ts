@@ -109,9 +109,16 @@ export const SIDE_MENU_ITEMS: MenuItem[] = [
     // Personal (Both USER and ADMIN)
     {
         label: 'My Leaves',
-        route: '/my-leaves',
+        route: '/admin/my-leaves',
         icon: 'calendar_month',
-        roles: ['USER', 'ADMIN'],
+        roles: ['ADMIN'],
+        section: 'Personal',
+    },
+    {
+        label: 'My Leaves',
+        route: '/user/my-leaves',
+        icon: 'calendar_month',
+        roles: ['USER'],
         section: 'Personal',
     },
     {

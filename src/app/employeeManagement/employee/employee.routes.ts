@@ -15,6 +15,13 @@ export const employeeRoutes: Routes = [
                     ),
                 data: { expectedRole: ['ADMIN'] },
             },
+            {
+                path: 'my-leaves',
+                loadComponent: () =>
+                    import('../comonComponents/my-leaves/my-leaves')
+                        .then((m) => m.MyLeaves),
+                data: { expectedRole: ['USER', 'ADMIN'] },
+            }
         ]
     },
     { path: '**', redirectTo: '' },
