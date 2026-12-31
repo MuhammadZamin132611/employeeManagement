@@ -1,1 +1,229 @@
-<p>employee-dashboard works!</p>
+<div class="space-y-6">
+    <!-- Welcome Banner -->
+    <div
+        class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+            <div
+                class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl font-bold shadow-sm shrink-0">
+                {{ userInitial() }}
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+                    Welcome back, <span class="capitalize">{{ profile()?.fullName || 'User' }}</span>
+                </h1>
+                <p class="text-sm text-slate-500 mt-0.5">
+                    {{ profile()?.companyName || 'WorkPulse Workspace' }} ·
+                    {{ today | date:'EEEE, dd MMM yyyy' }}
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+            <a mat-stroked-button routerLink="/user/profile"
+                class="rounded-xl! text-slate-700! border-slate-300! h-10!">
+                <mat-icon class="mr-1.5! text-[18px]! w-4.5! h-4.5!">
+                    account_circle
+                </mat-icon>
+                My Profile
+            </a>
+            <a mat-flat-button routerLink="/user/my-leaves"
+                class="bg-indigo-600! text-white! rounded-xl! h-10! px-5! font-semibold!">
+                <mat-icon class="mr-1.5! text-[18px]! w-4.5! h-4.5!">add</mat-icon>
+                Apply Leave
+            </a>
+        </div>
+    </div>
+
+    @if (loading()) {
+    <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center text-sm text-slate-500">
+        Loading your dashboard...
+    </div>
+    } @else {
+    <!-- KPI Summary Grid -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-slate-500 uppercase">
+                    Total Leaves
+                </p>
+                <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">calendar_month</mat-icon>
+                </div>
+            </div>
+            <p class="text-2xl font-bold text-slate-900 mt-2">{{ totalLeaves() }}</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-amber-600 uppercase">Pending</p>
+                <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">schedule</mat-icon>
+                </div>
+            </div>
+            <p class="text-2xl font-bold text-amber-700 mt-2">
+                {{ pendingLeaves() }}
+            </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-emerald-600 uppercase">
+                    Approved
+                </p>
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">check_circle</mat-icon>
+                </div>
+            </div>
+            <p class="text-2xl font-bold text-emerald-700 mt-2">
+                {{ approvedLeaves() }}
+            </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-slate-500 uppercase">
+                    Announcements
+                </p>
+                <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">campaign</mat-icon>
+                </div>
+            </div>
+            <div class="flex items-baseline gap-2 mt-2">
+                <p class="text-2xl font-bold text-slate-900">
+                    {{ totalAnnouncements() }}
+                </p>
+                @if (highPriorityCount() > 0) {
+                <span
+                    class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-200">
+                    {{ highPriorityCount() }} High
+                </span>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Main 2-Column Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left (2 cols): Recent Leave Requests -->
+        <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">My Recent Leaves</h2>
+                    <p class="text-xs text-slate-500">Your latest leave requests</p>
+                </div>
+                <a routerLink="/user/my-leaves"
+                    class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 no-underline">
+                    View all →
+                </a>
+            </div>
+
+            <div class="p-4 flex-1">
+                @if (recentLeaves().length === 0) {
+                <div class="py-10 text-center">
+                    <mat-icon class="text-slate-300! text-[36px]! w-9! h-9! mb-2">
+                        event_available
+                    </mat-icon>
+                    <p class="text-sm font-medium text-slate-600">
+                        No leave requests yet
+                    </p>
+                    <p class="text-xs text-slate-400 mt-1">
+                        Click "Apply Leave" above to submit your first request.
+                    </p>
+                </div>
+                } @else {
+                <div class="divide-y divide-slate-100">
+                    @for (leave of recentLeaves(); track leave.id) {
+                    <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <p class="text-sm font-semibold text-slate-900">
+                                    {{ leave.leaveType }}
+                                </p>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">
+                                    {{ leave.days }} {{ leave.days === 1 ? 'day' : 'days' }}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5 truncate">
+                                {{ leave.startDate | date:'dd MMM yyyy' }} →
+                                {{ leave.endDate | date:'dd MMM yyyy' }} ·
+                                {{ leave.reason }}
+                            </p>
+                        </div>
+
+                        <span
+                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0 w-fit"
+                            [class]="
+                      leave.status === 'Approved'
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : leave.status === 'Rejected'
+                          ? 'bg-red-50 text-red-700 border border-red-200'
+                          : 'bg-amber-50 text-amber-700 border border-amber-200'
+                    ">
+                            <span class="w-1.5 h-1.5 rounded-full" [class]="
+                        leave.status === 'Approved'
+                          ? 'bg-emerald-500'
+                          : leave.status === 'Rejected'
+                            ? 'bg-red-500'
+                            : 'bg-amber-500'
+                      "></span>
+                            {{ leave.status }}
+                        </span>
+                    </div>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Right (1 col): Recent Announcements -->
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Announcements</h2>
+                    <p class="text-xs text-slate-500">Your latest updates</p>
+                </div>
+                <a routerLink="/user/announcements"
+                    class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 no-underline">
+                    View all →
+                </a>
+            </div>
+
+            <div class="p-4 flex-1">
+                @if (recentAnnouncements().length === 0) {
+                <div class="py-10 text-center">
+                    <mat-icon class="text-slate-300! text-[36px]! w-9! h-9! mb-2">
+                        notifications_off
+                    </mat-icon>
+                    <p class="text-sm font-medium text-slate-600">
+                        No announcements yet
+                    </p>
+                </div>
+                } @else {
+                <div class="space-y-3">
+                    @for (item of recentAnnouncements(); track item.id) {
+                    <div
+                        class="p-3 rounded-xl border border-slate-100 bg-slate-50/60 hover:border-indigo-200 transition-colors">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span
+                                class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+                                {{ item.category }}
+                            </span>
+                            <span class="text-[11px] text-slate-400">
+                                {{ item.date | date:'dd MMM yyyy' }}
+                            </span>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-900 truncate">
+                            {{ item.title }}
+                        </p>
+                        <p class="text-xs text-slate-500 mt-0.5 line-clamp-2">
+                            {{ item.message }}
+                        </p>
+                    </div>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+    }
+</div>
