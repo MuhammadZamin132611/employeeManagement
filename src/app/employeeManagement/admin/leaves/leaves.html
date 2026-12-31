@@ -1,0 +1,214 @@
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+                All Leaves & Approvals
+            </h1>
+            <p class="text-sm text-slate-500 mt-0.5">
+                Review, approve, reject, or manage leave requests from all employees.
+            </p>
+        </div>
+
+        <button mat-stroked-button (click)="loadAllLeaves()"
+            class="rounded-xl! text-slate-700! border-slate-300! shrink-0 h-10!">
+            <mat-icon class="mr-1.5! text-[18px]! w-4.5! h-4.5!">refresh</mat-icon>
+            Refresh
+        </button>
+    </div>
+
+    <!-- Summary KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <p class="text-xs font-medium text-slate-500 uppercase">Total Requests</p>
+            <p class="text-2xl font-bold text-slate-900 mt-1">{{ totalCount() }}</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <p class="text-xs font-medium text-amber-600 uppercase">Pending</p>
+            <p class="text-2xl font-bold text-amber-700 mt-1">{{ pendingCount() }}</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <p class="text-xs font-medium text-emerald-600 uppercase">Approved</p>
+            <p class="text-2xl font-bold text-emerald-700 mt-1">{{ approvedCount() }}</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <p class="text-xs font-medium text-red-600 uppercase">Rejected</p>
+            <p class="text-2xl font-bold text-red-700 mt-1">{{ rejectedCount() }}</p>
+        </div>
+    </div>
+
+    <!-- Filters & Table Card -->
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+        <!-- Toolbar -->
+        <div class="p-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Status Filter Chips -->
+            <div class="flex flex-wrap items-center gap-2">
+                @for (status of ['All', 'Pending', 'Approved', 'Rejected']; track status) {
+                <button type="button" (click)="setStatusFilter(status)"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors border cursor-pointer"
+                    [class]="
+              statusFilter() === status
+                ? 'bg-indigo-600 text-white border-indigo-600'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+            ">
+                    {{ status }}
+                </button>
+                }
+            </div>
+
+            <!-- Search -->
+            <mat-form-field appearance="outline" class="w-full sm:w-72! -mb-5!">
+                <mat-icon matPrefix class="text-slate-400! mr-2!">search</mat-icon>
+                <input matInput placeholder="Search employee, type, reason..." (input)="onSearch($event)" />
+            </mat-form-field>
+        </div>
+
+        <!-- Table Wrapper -->
+        <div class="overflow-x-auto">
+            @if (loading()) {
+            <div class="p-10 text-center text-sm text-slate-500">
+                Loading leave requests...
+            </div>
+            } @else if (filteredLeaves().length === 0) {
+            <div class="p-10 text-center">
+                <mat-icon class="text-slate-300! text-[40px]! w-10! h-10! mb-2">
+                    event_busy
+                </mat-icon>
+                <p class="text-sm font-medium text-slate-600">No leave requests found</p>
+                <p class="text-xs text-slate-400 mt-1">
+                    Try changing the status filter or search term.
+                </p>
+            </div>
+            } @else {
+            <table mat-table [dataSource]="filteredLeaves()" class="w-full!">
+                <!-- Employee -->
+                <ng-container matColumnDef="employee">
+                    <th mat-header-cell *matHeaderCellDef class="text-slate-500! font-semibold! text-xs! uppercase!">
+                        Employee
+                    </th>
+                    <td mat-cell *matCellDef="let leave" class="py-3!">
+                        <div class="flex items-center gap-2.5">
+                            <div
+                                class="w-8 h-8 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                                {{ getInitial(leave.employeeName) }}
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 truncate">
+                                    {{ leave.employeeName }}
+                                </p>
+                                <p class="text-[11px] text-slate-400">
+                                    Applied: {{ leave.appliedOn | date:'dd MMM yyyy' }}
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+                </ng-container>
+
+                <!-- Leave Type -->
+                <ng-container matColumnDef="leaveType">
+                    <th mat-header-cell *matHeaderCellDef class="text-slate-500! font-semibold! text-xs! uppercase!">
+                        Type
+                    </th>
+                    <td mat-cell *matCellDef="let leave" class="text-sm font-medium text-slate-800 whitespace-nowrap">
+                        {{ leave.leaveType }}
+                    </td>
+                </ng-container>
+
+                <!-- Duration -->
+                <ng-container matColumnDef="dates">
+                    <th mat-header-cell *matHeaderCellDef class="text-slate-500! font-semibold! text-xs! uppercase!">
+                        Duration
+                    </th>
+                    <td mat-cell *matCellDef="let leave" class="text-sm text-slate-700 whitespace-nowrap">
+                        {{ leave.startDate | date:'dd MMM yyyy' }} → {{ leave.endDate | date:'dd MMM yyyy' }}
+                    </td>
+                </ng-container>
+
+                <!-- Days -->
+                <ng-container matColumnDef="days">
+                    <th mat-header-cell *matHeaderCellDef class="text-slate-500! font-semibold! text-xs! uppercase!">
+                        Days
+                    </th>
+                    <td mat-cell *matCellDef="let leave">
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">
+                            {{ leave.days }} {{ leave.days === 1 ? 'day' : 'days' }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <!-- Reason -->
+                <ng-container matColumnDef="reason">
+                    <th mat-header-cell *matHeaderCellDef class="text-slate-500! font-semibold! text-xs! uppercase!">
+                        Reason
+                    </th>
+                    <td mat-cell *matCellDef="let leave" class="text-sm text-slate-600 max-w-xs truncate">
+                        {{ leave.reason }}
+                    </td>
+                </ng-container>
+
+                <!-- Status -->
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef class="text-slate-500! font-semibold! text-xs! uppercase!">
+                        Status
+                    </th>
+                    <td mat-cell *matCellDef="let leave">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold"
+                            [class]="
+                  leave.status === 'Approved'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : leave.status === 'Rejected'
+                      ? 'bg-red-50 text-red-700 border border-red-200'
+                      : 'bg-amber-50 text-amber-700 border border-amber-200'
+                ">
+                            <span class="w-1.5 h-1.5 rounded-full" [class]="
+                    leave.status === 'Approved'
+                      ? 'bg-emerald-500'
+                      : leave.status === 'Rejected'
+                        ? 'bg-red-500'
+                        : 'bg-amber-500'
+                  "></span>
+                            {{ leave.status }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <!-- Actions (Approve / Reject / Delete) -->
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef
+                        class="text-right! text-slate-500! font-semibold! text-xs! uppercase!">
+                        Actions
+                    </th>
+                    <td mat-cell *matCellDef="let leave" class="text-right! whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1">
+                            @if (leave.status !== 'Approved') {
+                            <button mat-icon-button (click)="onUpdateStatus(leave, 'Approved')"
+                                matTooltip="Approve leave" class="text-emerald-600! hover:bg-emerald-50!"
+                                aria-label="Approve leave">
+                                <mat-icon class="text-[20px]! w-5! h-5!">check_circle_outline</mat-icon>
+                            </button>
+                            }
+
+                            @if (leave.status !== 'Rejected') {
+                            <button mat-icon-button (click)="onUpdateStatus(leave, 'Rejected')"
+                                matTooltip="Reject leave" class="text-amber-600! hover:bg-amber-50!"
+                                aria-label="Reject leave">
+                                <mat-icon class="text-[20px]! w-5! h-5!">cancel</mat-icon>
+                            </button>
+                            }
+
+                            <button mat-icon-button (click)="onDelete(leave)" matTooltip="Delete record"
+                                class="text-red-600! hover:bg-red-50!" aria-label="Delete leave record">
+                                <mat-icon class="text-[20px]! w-5! h-5!">delete_outline</mat-icon>
+                            </button>
+                        </div>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-slate-50/80!"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns"
+                    class="hover:bg-slate-50/70 transition-colors"></tr>
+            </table>
+            }
+        </div>
+    </div>
+</div>

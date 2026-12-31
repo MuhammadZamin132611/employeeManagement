@@ -85,7 +85,7 @@ export const SIDE_MENU_ITEMS: MenuItem[] = [
     },
     {
         label: 'Leave Approvals',
-        route: '/leave-approvals',
+        route: '/admin/leave-approvals',
         icon: 'event_available',
         roles: ['ADMIN'],
         section: 'Management',

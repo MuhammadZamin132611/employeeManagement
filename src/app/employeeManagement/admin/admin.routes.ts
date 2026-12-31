@@ -45,7 +45,15 @@ export const adminRoutes: Routes = [
                         (m) => m.MyProfile
                     ),
                 data: { expectedRole: ['ADMIN'] },
-            }
+            },
+            {
+                path: 'leave-approvals',
+                loadComponent: () =>
+                    import('../admin/leaves/leaves').then(
+                        (m) => m.Leaves
+                    ),
+                data: { expectedRole: ['ADMIN'] },
+            },
         ],
     },
     { path: '**', redirectTo: '' },

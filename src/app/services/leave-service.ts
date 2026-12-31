@@ -1,13 +1,13 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { LeaveRequest } from '../shared/models/leaves.model';
+import { LeaveRequest, LeaveStatus } from '../shared/models/leaves.model';
 import { map, Observable } from 'rxjs';
 
 @Service()
 export class LeaveService {
     private http = inject(HttpClient);
-    private apiUrl = environment.apiUrl+ 'leaves';
+    private apiUrl = environment.apiUrl + 'leaves';
 
     getLeavesByEmployee(employeeId: string): Observable<LeaveRequest[]> {
         const params = new HttpParams().set('employeeId', employeeId);
@@ -23,5 +23,14 @@ export class LeaveService {
 
     deleteLeave(id: string): Observable<void> {
         return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    }
+
+    getAllLeaves(): Observable<LeaveRequest[]> {
+        return this.http.get<LeaveRequest[]>(this.apiUrl);
+    }
+
+    // Admin: approve or reject a leave request
+    updateLeaveStatus(id: string, status: LeaveStatus): Observable<LeaveRequest> {
+        return this.http.patch<LeaveRequest>(`${this.apiUrl}/${id}`, { status });
     }
 }
