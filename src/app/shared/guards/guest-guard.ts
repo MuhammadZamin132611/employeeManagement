@@ -9,9 +9,9 @@ export const guestGuard: CanActivateFn = (route, state) => {
     const user = JSON.parse(userStr);
 
     if(user.role === 'ADMIN'){
-      return router.createUrlTree(['/admin-dashboard']);
+      return router.createUrlTree(['/admin']);
     }
-    return router.createUrlTree(['/user-dashboard']);
+    return router.createUrlTree(['/user']);
   }
   return true;
 };

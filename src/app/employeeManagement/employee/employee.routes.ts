@@ -1,6 +1,21 @@
 import { Routes } from '@angular/router';
 import { EmployeeLayout } from './employee-layout/employee-layout';
+import { authGuard } from '../../shared/guards/auth-guard';
 
 export const employeeRoutes: Routes = [
-    { path: '', component: EmployeeLayout }
+    {
+        path: '', component: EmployeeLayout,
+        canActivate: [authGuard],
+        children: [
+            {
+                path: '',
+                loadComponent: () =>
+                    import('./employee-dashboard/employee-dashboard').then(
+                        m => m.EmployeeDashboard
+                    ),
+                data: { expectedRole: ['ADMIN'] },
+            },
+        ]
+    },
+    { path: '**', redirectTo: '' },
 ];

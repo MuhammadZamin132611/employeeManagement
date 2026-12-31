@@ -1,22 +1,24 @@
 {
     "employee": [
         {
-            "fullName": "kadi",
-            "companyName": "mohd",
-            "email": "modh@gmail.com",
-            "password": "123456",
-            "role": "USER",
-            "acceptTerms": true,
-            "id": "cQhkVCSwM3E"
-        },
-        {
-            "fullName": "kaf",
-            "companyName": "jbhdvsg",
-            "email": "kaif@gmail.com",
+            "fullName": "Admin",
+            "companyName": "willben",
+            "email": "admin@gmail.com",
             "password": "123456",
             "role": "ADMIN",
             "acceptTerms": true,
-            "id": "dL8pYWbVJ-Q"
+            "active": true,
+            "id": "2jyb3LokS5s"
+        },
+        {
+            "fullName": "modh",
+            "companyName": "willben",
+            "email": "mohd@gmail.com",
+            "password": "123456",
+            "role": "USER",
+            "acceptTerms": true,
+            "active": true,
+            "id": "9CeM8UTQas4"
         }
     ]
 }

@@ -17,6 +17,17 @@ export interface employee {
     joinDate?: string;
 }
 
+export interface Employee {
+    id: string;
+    fullName: string;
+    companyName: string;
+    email: string;
+    password?: string;
+    role: 'ADMIN' | 'USER' | string;
+    acceptTerms?: boolean;
+    isActive?: boolean;
+}
+
 export interface NavItem {
     label: string;
     route: string;
@@ -51,14 +62,14 @@ export const SIDE_MENU_ITEMS: MenuItem[] = [
     // Main
     {
         label: 'Dashboard',
-        route: '/user-dashboard',
+        route: '/user',
         icon: 'dashboard',
         roles: ['USER'],
         section: 'Main',
     },
     {
         label: 'Admin Dashboard',
-        route: '/admin-dashboard',
+        route: '/admin',
         icon: 'admin_panel_settings',
         roles: ['ADMIN'],
         section: 'Main',
@@ -67,7 +78,7 @@ export const SIDE_MENU_ITEMS: MenuItem[] = [
     // Management (Admin only)
     {
         label: 'Employees',
-        route: '/employees',
+        route: '/admin/employees',
         icon: 'groups',
         roles: ['ADMIN'],
         section: 'Management',
@@ -127,3 +138,11 @@ export const SIDE_MENU_ITEMS: MenuItem[] = [
         section: 'System',
     },
 ];
+
+export interface ConfirmDialogData {
+    title: string;
+    message: string;
+    confirmText?: string
+    cancelText?: string;
+    type?: 'danger' | 'warning' | 'info'
+}

@@ -19,13 +19,13 @@ export const AuthRoutes: Routes = [
         canActivate: [guestGuard]
     },
     {
-        path: 'user-dashboard',
+        path: 'user',
         loadChildren: () => import('../employeeManagement/employee/employee.routes').then(m => m.employeeRoutes),
         canActivate: [authGuard],
         data: { expectedRole: ['USER'] }
     },
     {
-        path: 'admin-dashboard',
+        path: 'admin',
         loadChildren: () => import('../employeeManagement/admin/admin.routes').then(m => m.adminRoutes),
         canActivate: [authGuard],
         data: { expectedRole: ['ADMIN'] }

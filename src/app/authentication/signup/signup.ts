@@ -76,9 +76,9 @@ export class Signup {
       next: (user: any) => {
         this.notification.success('User created successfully.');
         if (user.role === 'ADMIN') {
-          this.router.navigate(['/admin-dashboard']);
+          this.router.navigate(['/admin']);
         } else {
-          this.router.navigate(['/user-dashboard']);
+          this.router.navigate(['/user']);
         }
       }, error: (err: any) => {
         this.notification.error('Failed to creating employee id');
