@@ -153,7 +153,7 @@ export const SIDE_MENU_ITEMS: MenuItem[] = [
     // System (Admin only)
     {
         label: 'Settings',
-        route: '/settings',
+        route: '/admin/settings',
         icon: 'settings',
         roles: ['ADMIN'],
         section: 'System',

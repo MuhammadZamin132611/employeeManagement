@@ -20,6 +20,17 @@
       "active": true,
       "id": "9CeM8UTQas4",
       "isActive": true
+    },
+    {
+      "fullName": "zamin",
+      "companyName": "willben",
+      "email": "zamin@willben.com",
+      "password": "123456",
+      "role": "USER",
+      "acceptTerms": true,
+      "active": true,
+      "id": "68TF9Mcil7k",
+      "isActive": true
     }
   ],
   "leaves": [
@@ -82,6 +93,18 @@
       "status": "Pending",
       "appliedOn": "2026-12-31",
       "id": "DAEKNe7f9_I"
+    },
+    {
+      "employeeId": "68TF9Mcil7k",
+      "employeeName": "zamin",
+      "leaveType": "Sick Leave",
+      "startDate": "2027-01-01T18:30:00.000Z",
+      "endDate": "2027-01-03T18:30:00.000Z",
+      "days": 3,
+      "reason": "Fever takes a bed rest",
+      "status": "Pending",
+      "appliedOn": "2027-01-01",
+      "id": "h9-K3r1t01U"
     }
   ],
   "announcements": [
@@ -150,5 +173,19 @@
       "id": "rVyNNIg33-c"
     }
   ],
+  "settings": {
+    "companyName": "WorkPulse",
+    "supportEmail": "hr@workpulse.local",
+    "workStartTime": "09:00",
+    "workEndTime": "18:00",
+    "lateThresholdTime": "09:30",
+    "maxCasualLeaves": 12,
+    "maxSickLeaves": 10,
+    "maxEarnedLeaves": 15,
+    "allowUserSignup": true,
+    "allowLeaveCancel": true,
+    "autoMarkLate": true,
+    "maintenanceMode": false
+  },
   "$schema": "./node_modules/json-server/schema.json"
 }

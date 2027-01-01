@@ -67,6 +67,12 @@ export const adminRoutes: Routes = [
                 loadComponent: () =>
                     import('./reports/reports').then((m) => m.Reports),
                 data: { expectedRole: ['ADMIN'] },
+            },
+            {
+                path: 'settings',
+                loadComponent: () =>
+                    import('./settings/settings').then((m) => m.Settings),
+                data: { expectedRole: ['ADMIN'] },
             }
         ],
     },
