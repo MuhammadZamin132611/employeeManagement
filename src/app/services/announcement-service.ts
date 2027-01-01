@@ -16,6 +16,10 @@ export class AnnouncementService {
         );
     }
 
+    getAllAnnouncements(): Observable<Announcement[]> {
+        return this.http.get<Announcement[]>(this.apiUrl);
+    }
+
     createAnnouncement(
         payload: Omit<Announcement, 'id'>
     ): Observable<Announcement> {

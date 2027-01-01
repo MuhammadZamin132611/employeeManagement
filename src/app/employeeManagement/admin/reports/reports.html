@@ -1,0 +1,254 @@
+<div class="space-y-6">
+    <!-- Header & Actions -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+                Reports & Analytics
+            </h1>
+            <p class="text-sm text-slate-500 mt-0.5">
+                Admin overview of employees, leave trends, attendance rates, and announcements.
+            </p>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+            <button mat-stroked-button (click)="loadReports()"
+                class="rounded-xl! text-slate-700! border-slate-300! h-10!">
+                <mat-icon class="mr-1.5! text-[18px]! w-4.5! h-4.5!">refresh</mat-icon>
+                Refresh
+            </button>
+
+            <button mat-flat-button (click)="exportCsv()"
+                class="bg-indigo-600! text-white! rounded-xl! h-10! px-5! font-semibold!">
+                <mat-icon class="mr-1.5! text-[18px]! w-4.5! h-4.5!">download</mat-icon>
+                Export CSV
+            </button>
+        </div>
+    </div>
+
+    @if (loading()) {
+    <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center text-sm text-slate-500">
+        Loading reports & analytics...
+    </div>
+    } @else {
+    <!-- Top KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-slate-500 uppercase">Employees</p>
+                <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">groups</mat-icon>
+                </div>
+            </div>
+            <p class="text-2xl font-bold text-slate-900 mt-2">{{ totalEmployees() }}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+                {{ activeEmployees() }} active · {{ inactiveEmployees() }} inactive
+            </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-emerald-600 uppercase">Attendance Rate</p>
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">fact_check</mat-icon>
+                </div>
+            </div>
+            <p class="text-2xl font-bold text-emerald-700 mt-2">{{ attendanceRate() }}%</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+                {{ totalAttendance() }} total entries
+            </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-amber-600 uppercase">Pending Leaves</p>
+                <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">pending_actions</mat-icon>
+                </div>
+            </div>
+            <p class="text-2xl font-bold text-amber-700 mt-2">{{ pendingLeaves() }}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+                out of {{ totalLeaves() }} requests
+            </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-slate-500 uppercase">Announcements</p>
+                <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">campaign</mat-icon>
+                </div>
+            </div>
+            <p class="text-2xl font-bold text-slate-900 mt-2">{{ totalAnnouncements() }}</p>
+            <p class="text-[11px] text-red-600 font-medium mt-0.5">
+                {{ highPriorityAnnouncements() }} high priority
+            </p>
+        </div>
+    </div>
+
+    <!-- Breakdown Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Leave Status Breakdown -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Leave Status Breakdown</h2>
+                    <p class="text-xs text-slate-500">Distribution across {{ totalLeaves() }} requests</p>
+                </div>
+            </div>
+
+            <div class="space-y-3.5">
+                @for (bar of leaveStatusBars(); track bar.label) {
+                <div>
+                    <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="font-semibold text-slate-700">{{ bar.label }}</span>
+                        <span class="text-slate-500">
+                            {{ bar.count }} ({{ bar.percent }}%)
+                        </span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full transition-all duration-300" [class]="bar.colorClass"
+                            [style.width.%]="bar.percent"></div>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Attendance Status Breakdown -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Attendance Breakdown</h2>
+                    <p class="text-xs text-slate-500">Distribution across {{ totalAttendance() }} records</p>
+                </div>
+            </div>
+
+            <div class="space-y-3.5">
+                @for (bar of attendanceBars(); track bar.label) {
+                <div>
+                    <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="font-semibold text-slate-700">{{ bar.label }}</span>
+                        <span class="text-slate-500">
+                            {{ bar.count }} ({{ bar.percent }}%)
+                        </span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full transition-all duration-300" [class]="bar.colorClass"
+                            [style.width.%]="bar.percent"></div>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Per-Employee Summary Table -->
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <div>
+                <h2 class="text-base font-bold text-slate-900">Employee Performance Summary</h2>
+                <p class="text-xs text-slate-500">
+                    {{ adminCount() }} Admin · {{ userCount() }} User accounts
+                </p>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table mat-table [dataSource]="employeeSummary()" class="w-full!">
+                <!-- Employee -->
+                <ng-container matColumnDef="employee">
+                    <th mat-header-cell *matHeaderCellDef class="text-slate-500! font-semibold! text-xs! uppercase!">
+                        Employee
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="py-3!">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full text-white flex items-center justify-center text-xs font-bold shrink-0"
+                                [class]="row.role === 'ADMIN' ? 'bg-indigo-600' : 'bg-slate-700'">
+                                {{ getInitial(row.fullName) }}
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 truncate">{{ row.fullName }}</p>
+                                <p class="text-xs text-slate-500 truncate">{{ row.email }}</p>
+                            </div>
+                        </div>
+                    </td>
+                </ng-container>
+
+                <!-- Role -->
+                <ng-container matColumnDef="role">
+                    <th mat-header-cell *matHeaderCellDef class="text-slate-500! font-semibold! text-xs! uppercase!">
+                        Role
+                    </th>
+                    <td mat-cell *matCellDef="let row">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" [class]="
+                  row.role === 'ADMIN'
+                    ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                    : 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                ">
+                            {{ row.role }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <!-- Account Status -->
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef class="text-slate-500! font-semibold! text-xs! uppercase!">
+                        Status
+                    </th>
+                    <td mat-cell *matCellDef="let row">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" [class]="
+                  row.isActive
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : 'bg-slate-100 text-slate-600'
+                ">
+                            {{ row.isActive ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <!-- Total Leaves -->
+                <ng-container matColumnDef="totalLeaves">
+                    <th mat-header-cell *matHeaderCellDef
+                        class="text-center! text-slate-500! font-semibold! text-xs! uppercase!">
+                        Total Leaves
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="text-center! font-semibold text-slate-800">
+                        {{ row.totalLeaves }}
+                    </td>
+                </ng-container>
+
+                <!-- Pending Leaves -->
+                <ng-container matColumnDef="pendingLeaves">
+                    <th mat-header-cell *matHeaderCellDef
+                        class="text-center! text-slate-500! font-semibold! text-xs! uppercase!">
+                        Pending
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="text-center!">
+                        <span class="px-2 py-0.5 rounded text-xs font-semibold" [class]="
+                  row.pendingLeaves > 0
+                    ? 'bg-amber-50 text-amber-700'
+                    : 'text-slate-400'
+                ">
+                            {{ row.pendingLeaves }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <!-- Present Days -->
+                <ng-container matColumnDef="presentDays">
+                    <th mat-header-cell *matHeaderCellDef
+                        class="text-center! text-slate-500! font-semibold! text-xs! uppercase!">
+                        Present Days
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="text-center! font-semibold text-emerald-700">
+                        {{ row.presentDays }}
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-slate-50/80!"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns" class="hover:bg-slate-50/70"></tr>
+            </table>
+        </div>
+    </div>
+    }
+</div>

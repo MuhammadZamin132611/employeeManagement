@@ -138,6 +138,17 @@
       "checkOut": "",
       "status": "Late",
       "notes": "Traffic delay"
+    },
+    {
+      "employeeId": "2jyb3LokS5s",
+      "employeeName": "Admin",
+      "date": "2027-01-01",
+      "checkIn": "14:23",
+      "checkOut": "14:23",
+      "status": "Late",
+      "notes": "Checked in after 09:30",
+      "id": "rVyNNIg33-c"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

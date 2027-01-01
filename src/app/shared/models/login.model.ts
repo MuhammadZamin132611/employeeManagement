@@ -100,7 +100,7 @@ export const SIDE_MENU_ITEMS: MenuItem[] = [
     },
     {
         label: 'Reports & Analytics',
-        route: '/reports',
+        route: '/admin/reports',
         icon: 'bar_chart',
         roles: ['ADMIN'],
         section: 'Management',
