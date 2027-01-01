@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -43,6 +43,11 @@ export class Signup implements OnInit {
   readonly isSubmitting = signal(false);
   readonly loadingSettings = signal(true);
   readonly allowUserSignup = signal(true);
+  readonly maintenanceMode = signal(false);
+
+  readonly canSignup = computed(
+    () => !this.maintenanceMode() && this.allowUserSignup()
+  );
 
   readonly signupForm = this.fb.nonNullable.group(
     {
@@ -64,10 +69,13 @@ export class Signup implements OnInit {
     this.loadingSettings.set(true);
     this.settingsService.getSettings().subscribe({
       next: (settings) => {
-        const allowed = settings?.allowUserSignup !== false;
-        this.allowUserSignup.set(allowed);
+        const isMaintenance = settings?.maintenanceMode === true;
+        const signupAllowed = settings?.allowUserSignup !== false;
 
-        if (!allowed) {
+        this.maintenanceMode.set(isMaintenance);
+        this.allowUserSignup.set(signupAllowed);
+
+        if (isMaintenance || !signupAllowed) {
           this.signupForm.disable();
         } else {
           this.signupForm.enable();
@@ -75,7 +83,7 @@ export class Signup implements OnInit {
         this.loadingSettings.set(false);
       },
       error: () => {
-        // Fallback: keep enabled if settings API is unreachable
+        this.maintenanceMode.set(false);
         this.allowUserSignup.set(true);
         this.loadingSettings.set(false);
       },
@@ -91,6 +99,13 @@ export class Signup implements OnInit {
   }
 
   onSubmit(): void {
+    if (this.maintenanceMode()) {
+      this.notification.error(
+        'Portal is currently under maintenance. Signup is temporarily unavailable.'
+      );
+      return;
+    }
+
     if (!this.allowUserSignup()) {
       this.notification.error(
         'User registration is currently disabled by the administrator.'
@@ -134,9 +149,11 @@ export class Signup implements OnInit {
   }
 
   onSsoSignup(provider: 'Google' | 'Microsoft'): void {
-    if (!this.allowUserSignup()) {
+    if (!this.canSignup()) {
       this.notification.error(
-        'User registration is currently disabled by the administrator.'
+        this.maintenanceMode()
+          ? 'Portal is under maintenance. Signup is temporarily unavailable.'
+          : 'User registration is currently disabled by the administrator.'
       );
       return;
     }

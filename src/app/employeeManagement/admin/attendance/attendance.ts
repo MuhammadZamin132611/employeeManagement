@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MaterialModule } from '../../../shared/material.module';
 import { AttendanceService } from '../../../services/attendance-service';
 import { NotificationService } from '../../../services/notification-service';
 import { DialogService } from '../../../services/dialog-service';
 import { CurrentUser } from '../../../shared/models/login.model';
 import { AttendanceRecord, AttendanceStatus } from '../../../shared/models/attendance.model';
+import { SettingsService } from '../../../services/settings-service';
 
 @Component({
   imports: [CommonModule, MaterialModule],
@@ -13,18 +14,22 @@ import { AttendanceRecord, AttendanceStatus } from '../../../shared/models/atten
   styleUrl: './attendance.css',
   templateUrl: './attendance.html',
 })
-export class Attendance {
+export class Attendance implements OnInit {
   private attendanceService = inject(AttendanceService);
   private notification = inject(NotificationService);
   private dialogService = inject(DialogService);
+  private settingsService = inject(SettingsService);
 
   currentUser = signal<CurrentUser | null>(this.getStoredUser());
   records = signal<AttendanceRecord[]>([]);
   statusFilter = signal<string>('All');
   searchTerm = signal<string>('');
   loading = signal<boolean>(true);
+  autoMarkLate = signal<boolean>(true);
+  lateThresholdTime = signal<string>('09:30');
 
   isAdmin = computed(() => this.currentUser()?.role === 'ADMIN');
+
 
   // Show Employee column and Delete action only for ADMIN
   displayedColumns = computed(() =>
@@ -75,7 +80,21 @@ export class Attendance {
   });
 
   ngOnInit(): void {
+    this.loadSettings();
     this.loadAttendance();
+  }
+
+  private loadSettings(): void {
+    this.settingsService.getSettings().subscribe({
+      next: (settings) => {
+        this.autoMarkLate.set(settings?.autoMarkLate !== false);
+        this.lateThresholdTime.set(settings?.lateThresholdTime || '09:30');
+      },
+      error: () => {
+        this.autoMarkLate.set(true);
+        this.lateThresholdTime.set('09:30');
+      },
+    });
   }
 
   private getStoredUser(): CurrentUser | null {
@@ -139,8 +158,19 @@ export class Attendance {
 
     const now = new Date();
     const currentTime = this.formatTimeOnly(now);
-    const isLate = now.getHours() > 9 || (now.getHours() === 9 && now.getMinutes() > 30);
-    const status: AttendanceStatus = isLate ? 'Late' : 'Present';
+
+    let status: AttendanceStatus = 'Present';
+    let notes = 'On time';
+
+    // Only flag as Late when admin has enabled autoMarkLate
+    if (this.autoMarkLate()) {
+      const cutoff = this.lateThresholdTime(); // e.g. "09:30"
+      const isLate = currentTime > cutoff;
+      if (isLate) {
+        status = 'Late';
+        notes = `Checked in after ${cutoff}`;
+      }
+    }
 
     const payload: Omit<AttendanceRecord, 'id'> = {
       employeeId: user.id,
@@ -149,7 +179,7 @@ export class Attendance {
       checkIn: currentTime,
       checkOut: '',
       status,
-      notes: isLate ? 'Checked in after 09:30' : 'On time',
+      notes,
     };
 
     this.attendanceService.checkIn(payload).subscribe({

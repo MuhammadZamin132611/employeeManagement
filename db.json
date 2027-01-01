@@ -104,6 +104,18 @@
       "status": "Pending",
       "appliedOn": "2027-01-01",
       "id": "h9-K3r1t01U"
+    },
+    {
+      "employeeId": "9CeM8UTQas4",
+      "employeeName": "modh",
+      "leaveType": "Sick Leave",
+      "startDate": "2027-01-02T18:30:00.000Z",
+      "endDate": "2027-01-04T18:30:00.000Z",
+      "days": 3,
+      "reason": "Bed Rest",
+      "status": "Pending",
+      "appliedOn": "2027-01-01",
+      "id": "BUycg11m_Qc"
     }
   ],
   "announcements": [
@@ -182,8 +194,8 @@
     "maxSickLeaves": 10,
     "maxEarnedLeaves": 15,
     "allowUserSignup": false,
-    "allowLeaveCancel": true,
-    "autoMarkLate": true,
+    "allowLeaveCancel": false,
+    "autoMarkLate": false,
     "maintenanceMode": false
   },
   "$schema": "./node_modules/json-server/schema.json"

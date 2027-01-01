@@ -7,6 +7,7 @@ import { CurrentUser } from '../../../shared/models/login.model';
 import { LeaveRequest, LeaveType } from '../../../shared/models/leaves.model';
 import { MaterialModule } from '../../../shared/material.module';
 import { DatePipe } from '@angular/common';
+import { SettingsService } from '../../../services/settings-service';
 
 @Component({
   imports: [ReactiveFormsModule, MaterialModule, DatePipe],
@@ -19,6 +20,7 @@ export class MyLeaves {
   private leaveService = inject(LeaveService);
   private notification = inject(NotificationService);
   private dialogService = inject(DialogService);
+  private settingsService = inject(SettingsService)
 
   currentUser = signal<CurrentUser | null>(this.getStoredUser());
   leaves = signal<LeaveRequest[]>([]);
@@ -26,6 +28,7 @@ export class MyLeaves {
   searchTerm = signal<string>('');
   loading = signal<boolean>(true);
   showApplyForm = signal<boolean>(false);
+  allowLeaveCancel = signal<boolean>(true);
 
   leaveTypes: LeaveType[] = [
     'Casual Leave',
@@ -71,7 +74,19 @@ export class MyLeaves {
   });
 
   ngOnInit(): void {
+    this.loadSettings();
     this.loadMyLeaves();
+  }
+
+  private loadSettings(): void {
+    this.settingsService.getSettings().subscribe({
+      next: (settings) => {
+        this.allowLeaveCancel.set(settings?.allowLeaveCancel !== false);
+      },
+      error: () => {
+        this.allowLeaveCancel.set(true);
+      },
+    });
   }
 
   private getStoredUser(): CurrentUser | null {
@@ -175,6 +190,13 @@ export class MyLeaves {
   }
 
   onCancelLeave(leave: LeaveRequest): void {
+    if (!this.allowLeaveCancel()) {
+      this.notification.error(
+        'Leave cancellation is currently disabled by the administrator.'
+      );
+      return;
+    }
+    
     if (leave.status !== 'Pending') {
       this.notification.error('Only pending leave requests can be cancelled.');
       return;

@@ -202,11 +202,44 @@
                 </p>
             </div>
 
+            <!-- Portal Setting Banners (Maintenance Mode / Signup Disabled) -->
+            @if (!loadingSettings() && maintenanceMode()) {
+                <div
+                    class="p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-red-800"
+                >
+                    <mat-icon class="text-red-600! text-[20px]! w-5! h-5! shrink-0 mt-0.5">
+                        engineering
+                    </mat-icon>
+                    <div class="text-xs leading-relaxed">
+                        <p class="font-semibold m-0">Portal Under Maintenance</p>
+                        <p class="mt-0.5 m-0">
+                            New account registration is temporarily unavailable while the portal is
+                            undergoing maintenance. Please try again later.
+                        </p>
+                    </div>
+                </div>
+            } @else if (!loadingSettings() && !allowUserSignup()) {
+                <div
+                    class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-amber-800"
+                >
+                    <mat-icon class="text-amber-600! text-[20px]! w-5! h-5! shrink-0 mt-0.5">
+                        lock
+                    </mat-icon>
+                    <div class="text-xs leading-relaxed">
+                        <p class="font-semibold m-0">Sign up is currently disabled</p>
+                        <p class="mt-0.5 m-0">
+                            New user registration has been turned off by the administrator. Please
+                            contact HR or log in with an existing account.
+                        </p>
+                    </div>
+                </div>
+            }
+
             <!-- SSO Buttons Row -->
             <div class="grid grid-cols-2 gap-2.5">
                 <button mat-stroked-button type="button"
                     class="h-10! rounded-xl! border-slate-200! text-slate-700! text-xs! sm:text-sm! font-medium! hover:bg-slate-50!"
-                    (click)="onSsoSignup('Google')" [disabled]="!allowUserSignup() || loadingSettings()">
+                    (click)="onSsoSignup('Google')" [disabled]="!canSignup() || loadingSettings()">
                     <span class="inline-flex items-center gap-2">
                         <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
                             <path fill="#EA4335"
@@ -218,7 +251,7 @@
 
                 <button mat-stroked-button type="button"
                     class="h-10! rounded-xl! border-slate-200! text-slate-700! text-xs! sm:text-sm! font-medium! hover:bg-slate-50!"
-                    (click)="onSsoSignup('Microsoft')" [disabled]="!allowUserSignup() || loadingSettings()">
+                    (click)="onSsoSignup('Microsoft')" [disabled]="!canSignup() || loadingSettings()">
                     <span class="inline-flex items-center gap-2">
                         <svg viewBox="0 0 23 23" class="w-4 h-4 shrink-0" aria-hidden="true">
                             <rect x="1" y="1" width="10" height="10" fill="#F25022" />
@@ -362,7 +395,7 @@
 
                 <!-- Primary Submit Button -->
                 <button mat-flat-button type="submit"
-                    [disabled]="!allowUserSignup() || isSubmitting() || loadingSettings()"
+                    [disabled]="!canSignup() || isSubmitting() || loadingSettings()"
                     class="w-full! bg-indigo-600! text-white! rounded-xl! h-11! disabled:bg-slate-300!">
                     {{ isSubmitting() ? 'Creating account...' : 'Create Account' }}
                 </button>
