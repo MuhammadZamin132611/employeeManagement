@@ -4,6 +4,10 @@ import { EmployeeService } from '../../../services/employee-service';
 import { NotificationService } from '../../../services/notification-service';
 import { Employee } from '../../../shared/models/login.model';
 import { DialogService } from '../../../services/dialog-service';
+import { forkJoin, of, switchMap } from 'rxjs';
+import { LeaveService } from '../../../services/leave-service';
+import { AttendanceService } from '../../../services/attendance-service';
+import { AnnouncementService } from '../../../services/announcement-service';
 
 @Component({
   imports: [MaterialModule],
@@ -13,6 +17,9 @@ import { DialogService } from '../../../services/dialog-service';
 })
 export class Employees {
   private employeeService = inject(EmployeeService);
+  private leaveService = inject(LeaveService);
+  private attendanceService = inject(AttendanceService);
+  private announcementService = inject(AnnouncementService);
   private notification = inject(NotificationService);
   private dialogService = inject(DialogService);
 
@@ -118,26 +125,51 @@ export class Employees {
 
     this.dialogService
       .openConfirmation(
-        'Delete User?',
-        `Are you sure you want to delete user "${emp.fullName}"? This action cannot be undone.`,
-        'Delete',
+        'Delete User & All Records?',
+        `Are you sure you want to delete "${emp.fullName}" along with all of their leaves, attendance, and announcements? This action cannot be undone.`,
+        'Delete All',
         'Cancel',
         'danger'
       )
-      .subscribe((response: any) => {
-        if (response) {
-          this.employeeService.deleteEmployee(emp.id).subscribe({
+      .subscribe((confirmed: any) => {
+        if (!confirmed) return;
+
+        // 1. Fetch all related records for this employee in parallel
+        forkJoin({
+          leaves: this.leaveService.getLeavesByEmployee(emp.id),
+          attendance: this.attendanceService.getAttendanceByEmployee(emp.id),
+          announcements: this.announcementService.getAnnouncementsByEmployee(emp.id),
+        })
+          .pipe(
+            // 2. Delete every related child record in parallel
+            switchMap(({ leaves, attendance, announcements }) => {
+              const deleteRequests = [
+                ...leaves.map((l) => this.leaveService.deleteLeave(l.id)),
+                ...attendance.map((a) => this.attendanceService.deleteAttendance(a.id)),
+                ...announcements.map((ann) => this.announcementService.deleteAnnouncement(ann.id)),
+              ];
+
+              return deleteRequests.length > 0 ? forkJoin(deleteRequests) : of([]);
+            }),
+            // 3. Finally, delete the employee record itself
+            switchMap(() => this.employeeService.deleteEmployee(emp.id))
+          )
+          .subscribe({
             next: () => {
               this.employees.update((list) =>
                 list.filter((item) => item.id !== emp.id)
               );
-              this.notification.success(`${emp.fullName} deleted successfully.`);
+              this.notification.success(
+                `${emp.fullName} and all associated records deleted successfully.`
+              );
             },
-            error: () => {
-              this.notification.error('Failed to delete employee.');
+            error: (err) => {
+              console.error('Cascade delete failed:', err);
+              this.notification.error(
+                'Failed to delete employee and all related records.'
+              );
             },
           });
-        }
       });
   }
 
