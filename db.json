@@ -193,9 +193,9 @@
     "maxCasualLeaves": 12,
     "maxSickLeaves": 10,
     "maxEarnedLeaves": 15,
-    "allowUserSignup": false,
-    "allowLeaveCancel": false,
-    "autoMarkLate": false,
+    "allowUserSignup": true,
+    "allowLeaveCancel": true,
+    "autoMarkLate": true,
     "maintenanceMode": false
   },
   "$schema": "./node_modules/json-server/schema.json"

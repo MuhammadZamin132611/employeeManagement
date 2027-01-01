@@ -1,1 +1,269 @@
-<p>admin-dashboard works!</p>
+<div class="space-y-6">
+    <!-- Header Banner -->
+    <div
+        class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+            <div
+                class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl font-bold shadow-sm shrink-0">
+                {{ userInitial() }}
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight m-0">
+                        Portal Admin Dashboard
+                    </h1>
+                    <span
+                        class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                        ADMIN ONLY
+                    </span>
+                </div>
+                <p class="text-sm text-slate-500 mt-0.5 m-0">
+                    {{ settings()?.companyName || 'WorkPulse' }} ·
+                    {{ today | date:'EEEE, dd MMM yyyy' }}
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+            <button mat-stroked-button (click)="loadDashboard()"
+                class="rounded-xl! text-slate-700! border-slate-300! h-10!">
+                <mat-icon class="mr-1.5! text-[18px]! w-4.5! h-4.5!">refresh</mat-icon>
+                Refresh
+            </button>
+
+            <a mat-stroked-button routerLink="/admin/reports"
+                class="rounded-xl! text-indigo-600! border-indigo-200! hover:bg-indigo-50! h-10!">
+                <mat-icon class="mr-1.5! text-[18px]! w-4.5! h-4.5!">bar_chart</mat-icon>
+                Reports
+            </a>
+
+            <a mat-flat-button routerLink="/admin/settings"
+                class="bg-indigo-600! text-white! rounded-xl! h-10! px-5! font-semibold!">
+                <mat-icon class="mr-1.5! text-[18px]! w-4.5! h-4.5!">settings</mat-icon>
+                Portal Settings
+            </a>
+        </div>
+    </div>
+
+    @if (loading()) {
+    <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center text-sm text-slate-500">
+        Loading portal admin dashboard...
+    </div>
+    } @else {
+    <!-- Maintenance Mode Alert Banner -->
+    @if (maintenanceMode()) {
+    <div class="p-4 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 text-red-800">
+            <mat-icon class="text-red-600! shrink-0">engineering</mat-icon>
+            <div class="text-xs sm:text-sm">
+                <p class="font-bold m-0">Maintenance Mode is Active</p>
+                <p class="m-0 text-red-700">Non-admin logins and new signups are currently blocked.</p>
+            </div>
+        </div>
+        <a mat-stroked-button routerLink="/admin/settings"
+            class="rounded-xl! border-red-300! text-red-700! shrink-0">
+            Manage
+        </a>
+    </div>
+    }
+
+    <!-- Top KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <a routerLink="/admin/employees"
+            class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-indigo-200 transition-colors no-underline">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-slate-500 uppercase m-0">Employees</p>
+                <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">groups</mat-icon>
+                </div>
+            </div>
+            <p class="text-2xl font-bold text-slate-900 mt-2 m-0">{{ totalEmployees() }}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 m-0">
+                {{ activeEmployees() }} active · {{ adminCount() }} admin · {{ userCount() }} user
+            </p>
+        </a>
+
+        <a routerLink="/admin/leave-approvals"
+            class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-amber-200 transition-colors no-underline">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-amber-600 uppercase m-0">Pending Leaves</p>
+                <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">event_available</mat-icon>
+                </div>
+            </div>
+            <p class="text-2xl font-bold text-amber-700 mt-2 m-0">{{ pendingLeaveCount() }}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 m-0">
+                {{ approvedLeaveCount() }} approved total
+            </p>
+        </a>
+
+        <a routerLink="/admin/attendance"
+            class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-emerald-200 transition-colors no-underline">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-emerald-600 uppercase m-0">Present Today</p>
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">fact_check</mat-icon>
+                </div>
+            </div>
+            <p class="text-2xl font-bold text-emerald-700 mt-2 m-0">{{ todayPresentCount() }}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 m-0">
+                {{ todayLateCount() }} late check-ins today
+            </p>
+        </a>
+
+        <a routerLink="/admin/announcements"
+            class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs hover:border-slate-300 transition-colors no-underline">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-slate-500 uppercase m-0">Announcements</p>
+                <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+                    <mat-icon class="text-[18px]! w-4.5! h-4.5!">campaign</mat-icon>
+                </div>
+            </div>
+            <p class="text-2xl font-bold text-slate-900 mt-2 m-0">{{ totalAnnouncements() }}</p>
+            <p class="text-[11px] text-red-600 font-medium mt-0.5 m-0">
+                {{ highPriorityCount() }} high priority
+            </p>
+        </a>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left (2 cols): Pending Leave Approvals -->
+        <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 m-0">Pending Leave Approvals</h2>
+                    <p class="text-xs text-slate-500 m-0">Approve or reject waiting employee requests</p>
+                </div>
+                <a routerLink="/admin/leave-approvals"
+                    class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 no-underline">
+                    View all →
+                </a>
+            </div>
+
+            <div class="p-4">
+                @if (pendingLeaves().length === 0) {
+                <div class="py-10 text-center">
+                    <mat-icon class="text-emerald-300! text-[36px]! w-9! h-9! mb-1.5">task_alt</mat-icon>
+                    <p class="text-sm font-medium text-slate-600 m-0">All caught up!</p>
+                    <p class="text-xs text-slate-400 mt-0.5 m-0">No pending leave requests right now.</p>
+                </div>
+                } @else {
+                <div class="divide-y divide-slate-100">
+                    @for (leave of pendingLeaves().slice(0, 6); track leave.id) {
+                    <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div
+                                class="w-9 h-9 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                                {{ getInitial(leave.employeeName) }}
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 truncate m-0">
+                                    {{ leave.employeeName }} ·
+                                    <span class="font-normal text-slate-600">{{ leave.leaveType }}</span>
+                                </p>
+                                <p class="text-xs text-slate-500 truncate m-0">
+                                    {{ leave.startDate | date:'dd MMM yyyy' }} →
+                                    {{ leave.endDate | date:'dd MMM yyyy' }}
+                                    ({{ leave.days }} {{ leave.days === 1 ? 'day' : 'days' }})
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button mat-stroked-button (click)="quickUpdateLeave(leave, 'Approved')"
+                                class="rounded-lg! h-8! px-3! text-xs! font-semibold! text-emerald-700! border-emerald-200! hover:bg-emerald-50!">
+                                Approve
+                            </button>
+                            <button mat-stroked-button (click)="quickUpdateLeave(leave, 'Rejected')"
+                                class="rounded-lg! h-8! px-3! text-xs! font-semibold! text-red-600! border-red-200! hover:bg-red-50!">
+                                Reject
+                            </button>
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Right (1 col): Live Portal Controls Status + Recent Announcements -->
+        <div class="space-y-6">
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                    <h2 class="text-base font-bold text-slate-900 m-0">Portal Controls</h2>
+                    <a routerLink="/admin/settings"
+                        class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 no-underline">
+                        Edit →
+                    </a>
+                </div>
+
+                <div class="p-4 space-y-3 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-600 font-medium">User Sign Up</span>
+                        <span class="px-2 py-0.5 rounded-full font-semibold"
+                            [class]="allowUserSignup() ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'">
+                            {{ allowUserSignup() ? 'Enabled' : 'Disabled' }}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-600 font-medium">Leave Cancellation</span>
+                        <span class="px-2 py-0.5 rounded-full font-semibold"
+                            [class]="allowLeaveCancel() ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'">
+                            {{ allowLeaveCancel() ? 'Allowed' : 'Blocked' }}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-600 font-medium">Auto-Mark Late</span>
+                        <span class="px-2 py-0.5 rounded-full font-semibold"
+                            [class]="autoMarkLate() ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-600'">
+                            {{ autoMarkLate() ? 'On' : 'Off' }}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-600 font-medium">Maintenance Mode</span>
+                        <span class="px-2 py-0.5 rounded-full font-semibold"
+                            [class]="maintenanceMode() ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700'">
+                            {{ maintenanceMode() ? 'Active' : 'Normal' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                    <h2 class="text-base font-bold text-slate-900 m-0">Announcements</h2>
+                    <a routerLink="/admin/announcements"
+                        class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 no-underline">
+                        View all →
+                    </a>
+                </div>
+
+                <div class="p-4 space-y-2.5">
+                    @if (recentAnnouncements().length === 0) {
+                    <p class="py-4 text-center text-xs text-slate-400 m-0">No announcements yet.</p>
+                    } @else {
+                    @for (item of recentAnnouncements(); track item.id) {
+                    <div class="p-3 rounded-xl border border-slate-100 bg-slate-50/60">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full" [class]="
+                        item.priority === 'High'
+                          ? 'bg-red-50 text-red-700 border border-red-200'
+                          : 'bg-indigo-50 text-indigo-700'
+                      ">
+                                {{ item.category }}
+                            </span>
+                            <span class="text-[11px] text-slate-400">
+                                {{ item.date | date:'dd MMM' }}
+                            </span>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-900 truncate m-0">{{ item.title }}</p>
+                    </div>
+                    }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>
