@@ -1,9 +1,17 @@
-import { Component, inject, signal } from '@angular/core';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
+import { Router } from '@angular/router';
 import { MaterialModule } from '../../shared/material.module';
 import { NotificationService } from '../../services/notification-service';
-import { Router } from '@angular/router';
 import { LoginService } from '../../services/login-service';
+import { SettingsService } from '../../services/settings-service';
 import { employeeLogin } from '../../shared/models/login.model';
 
 const passwordMatchValidator: ValidatorFn = (
@@ -23,16 +31,18 @@ const passwordMatchValidator: ValidatorFn = (
   styleUrl: './signup.css',
   templateUrl: './signup.html',
 })
-export class Signup {
-
+export class Signup implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly notification = inject(NotificationService);
+  private readonly router = inject(Router);
+  private readonly loginService = inject(LoginService);
+  private readonly settingsService = inject(SettingsService);
 
   readonly hidePassword = signal(true);
   readonly hideConfirmPassword = signal(true);
   readonly isSubmitting = signal(false);
-  private router = inject(Router);
-  private loginService = inject(LoginService);
+  readonly loadingSettings = signal(true);
+  readonly allowUserSignup = signal(true);
 
   readonly signupForm = this.fb.nonNullable.group(
     {
@@ -46,6 +56,32 @@ export class Signup {
     { validators: passwordMatchValidator }
   );
 
+  ngOnInit(): void {
+    this.checkSignupSetting();
+  }
+
+  private checkSignupSetting(): void {
+    this.loadingSettings.set(true);
+    this.settingsService.getSettings().subscribe({
+      next: (settings) => {
+        const allowed = settings?.allowUserSignup !== false;
+        this.allowUserSignup.set(allowed);
+
+        if (!allowed) {
+          this.signupForm.disable();
+        } else {
+          this.signupForm.enable();
+        }
+        this.loadingSettings.set(false);
+      },
+      error: () => {
+        // Fallback: keep enabled if settings API is unreachable
+        this.allowUserSignup.set(true);
+        this.loadingSettings.set(false);
+      },
+    });
+  }
+
   togglePassword(): void {
     this.hidePassword.update((v) => !v);
   }
@@ -55,45 +91,55 @@ export class Signup {
   }
 
   onSubmit(): void {
-    if (this.signupForm.invalid) {
-      this.signupForm.markAllAsTouched();
-      this.notification.success('Please complete all required fields correctly.');
+    if (!this.allowUserSignup()) {
+      this.notification.error(
+        'User registration is currently disabled by the administrator.'
+      );
       return;
     }
 
-    const formData = this.signupForm.value;
+    if (this.signupForm.invalid) {
+      this.signupForm.markAllAsTouched();
+      this.notification.error('Please complete all required fields correctly.');
+      return;
+    }
+
+    const formData = this.signupForm.getRawValue();
     const data: employeeLogin = {
       fullName: formData.fullName,
       companyName: formData.companyName,
       email: formData.email,
       password: formData.password,
       role: 'USER',
-      acceptTerms: formData.acceptTerms ?? false,
-      active: true
+      acceptTerms: formData.acceptTerms,
+      active: true,
     };
 
+    this.isSubmitting.set(true);
     this.loginService.createEmployee(data).subscribe({
       next: (user: any) => {
+        this.isSubmitting.set(false);
         this.notification.success('User created successfully.');
         if (user.role === 'ADMIN') {
-          this.router.navigate(['/admin']);
+          this.router.navigate(['/admin-dashboard']);
         } else {
-          this.router.navigate(['/user']);
+          this.router.navigate(['/user-dashboard']);
         }
-      }, error: (err: any) => {
-        this.notification.error('Failed to creating employee id');
-      }
-    })
-
-    this.isSubmitting.set(true);
-    const { fullName, companyName } = this.signupForm.getRawValue();
-
-    setTimeout(() => {
-      this.isSubmitting.set(false);
-    }, 1200);
+      },
+      error: () => {
+        this.isSubmitting.set(false);
+        this.notification.error('Failed to create employee account.');
+      },
+    });
   }
 
   onSsoSignup(provider: 'Google' | 'Microsoft'): void {
+    if (!this.allowUserSignup()) {
+      this.notification.error(
+        'User registration is currently disabled by the administrator.'
+      );
+      return;
+    }
     this.notification.success(`${provider} SSO signup initiated.`);
   }
 
@@ -103,6 +149,5 @@ export class Signup {
 
   onNavigateToLogin(): void {
     this.router.navigate(['/login']);
-    this.notification.success('Redirecting to WorkPulse login screen...');
   }
 }

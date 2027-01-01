@@ -22,15 +22,14 @@
       "isActive": true
     },
     {
-      "fullName": "zamin",
-      "companyName": "willben",
+      "fullName": "Zamin",
+      "companyName": "Willben",
       "email": "zamin@willben.com",
       "password": "123456",
       "role": "USER",
       "acceptTerms": true,
       "active": true,
-      "id": "68TF9Mcil7k",
-      "isActive": true
+      "id": "sIF17pJZ7xk"
     }
   ],
   "leaves": [
@@ -182,7 +181,7 @@
     "maxCasualLeaves": 12,
     "maxSickLeaves": 10,
     "maxEarnedLeaves": 15,
-    "allowUserSignup": true,
+    "allowUserSignup": false,
     "allowLeaveCancel": true,
     "autoMarkLate": true,
     "maintenanceMode": false

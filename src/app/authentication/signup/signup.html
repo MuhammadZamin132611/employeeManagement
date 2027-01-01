@@ -206,7 +206,7 @@
             <div class="grid grid-cols-2 gap-2.5">
                 <button mat-stroked-button type="button"
                     class="h-10! rounded-xl! border-slate-200! text-slate-700! text-xs! sm:text-sm! font-medium! hover:bg-slate-50!"
-                    (click)="onSsoSignup('Google')">
+                    (click)="onSsoSignup('Google')" [disabled]="!allowUserSignup() || loadingSettings()">
                     <span class="inline-flex items-center gap-2">
                         <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
                             <path fill="#EA4335"
@@ -218,7 +218,7 @@
 
                 <button mat-stroked-button type="button"
                     class="h-10! rounded-xl! border-slate-200! text-slate-700! text-xs! sm:text-sm! font-medium! hover:bg-slate-50!"
-                    (click)="onSsoSignup('Microsoft')">
+                    (click)="onSsoSignup('Microsoft')" [disabled]="!allowUserSignup() || loadingSettings()">
                     <span class="inline-flex items-center gap-2">
                         <svg viewBox="0 0 23 23" class="w-4 h-4 shrink-0" aria-hidden="true">
                             <rect x="1" y="1" width="10" height="10" fill="#F25022" />
@@ -361,17 +361,10 @@
                 </div>
 
                 <!-- Primary Submit Button -->
-                <button mat-flat-button type="submit" [disabled]="isSubmitting()"
-                    class="w-full h-11! rounded-xl! text-sm! font-semibold! bg-indigo-600! text-white! hover:bg-indigo-700! disabled:opacity-70! transition-colors shadow-sm">
-                    @if (isSubmitting()) {
-                    <span class="inline-flex items-center gap-2">
-                        <mat-progress-spinner mode="indeterminate" diameter="18" strokeWidth="2.5"
-                            class="white-spinner"></mat-progress-spinner>
-                        <span>Creating account...</span>
-                    </span>
-                    } @else {
-                    <span>Create Account</span>
-                    }
+                <button mat-flat-button type="submit"
+                    [disabled]="!allowUserSignup() || isSubmitting() || loadingSettings()"
+                    class="w-full! bg-indigo-600! text-white! rounded-xl! h-11! disabled:bg-slate-300!">
+                    {{ isSubmitting() ? 'Creating account...' : 'Create Account' }}
                 </button>
             </form>
 
