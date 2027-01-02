@@ -1,14 +1,14 @@
-import { Component, inject, signal } from '@angular/core';
-import { PortalSettings } from '../../../shared/models/settings.model';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { PortalSettings } from '../../../shared/models/settings.model';
 import { MaterialModule } from '../../../shared/material.module';
 import { SettingsService } from '../../../services/settings-service';
 import { NotificationService } from '../../../services/notification-service';
 import { DialogService } from '../../../services/dialog-service';
 
-const DEFAULT_SETTINGS: PortalSettings = {
+const DEFAULT_SETTINGS: Omit<PortalSettings, 'id'> = {
   companyName: 'WorkPulse',
   supportEmail: 'hr@workpulse.local',
   workStartTime: '09:00',
@@ -29,7 +29,7 @@ const DEFAULT_SETTINGS: PortalSettings = {
   styleUrl: './settings.css',
   templateUrl: './settings.html',
 })
-export class Settings {
+export class Settings implements OnInit {
   private fb = inject(FormBuilder);
   private settingsService = inject(SettingsService);
   private notification = inject(NotificationService);
@@ -37,6 +37,7 @@ export class Settings {
 
   loading = signal<boolean>(true);
   saving = signal<boolean>(false);
+  orgId = signal<string | null>(this.getLoggedInOrgId());
 
   settingsForm = this.fb.nonNullable.group({
     companyName: [DEFAULT_SETTINGS.companyName, [Validators.required, Validators.minLength(2)]],
@@ -57,9 +58,27 @@ export class Settings {
     this.loadSettings();
   }
 
+  private getLoggedInOrgId(): string | null {
+    const raw = localStorage.getItem('currentUser');
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw)?.organizationId ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   loadSettings(): void {
+    const currentOrgId = this.orgId();
+    if (!currentOrgId) {
+      this.notification.error('Organization ID not found. Please log in again.');
+      this.settingsForm.patchValue(DEFAULT_SETTINGS);
+      this.loading.set(false);
+      return;
+    }
+
     this.loading.set(true);
-    this.settingsService.getSettings().subscribe({
+    this.settingsService.getSettingsByOrgId(currentOrgId).subscribe({
       next: (data) => {
         this.settingsForm.patchValue({ ...DEFAULT_SETTINGS, ...data });
         this.loading.set(false);
@@ -79,10 +98,19 @@ export class Settings {
       return;
     }
 
-    const payload = this.settingsForm.getRawValue();
-    this.saving.set(true);
+    const currentOrgId = this.orgId();
+    if (!currentOrgId) {
+      this.notification.error('Organization ID not found. Cannot save settings.');
+      return;
+    }
 
-    this.settingsService.updateSettings(payload).subscribe({
+    const payload: PortalSettings = {
+      id: currentOrgId,
+      ...this.settingsForm.getRawValue(),
+    };
+
+    this.saving.set(true);
+    this.settingsService.updateSettings(currentOrgId, payload).subscribe({
       next: (updated) => {
         this.settingsForm.patchValue(updated);
         this.saving.set(false);

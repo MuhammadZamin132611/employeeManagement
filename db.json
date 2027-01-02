@@ -50,18 +50,36 @@
       "notes": "On time"
     }
   ],
-  "settings": {
-    "companyName": "WorkPulse",
-    "supportEmail": "hr@workpulse.local",
-    "workStartTime": "09:00",
-    "workEndTime": "18:00",
-    "lateThresholdTime": "09:30",
-    "maxCasualLeaves": 12,
-    "maxSickLeaves": 10,
-    "maxEarnedLeaves": 15,
-    "allowUserSignup": true,
-    "allowLeaveCancel": true,
-    "autoMarkLate": true,
-    "maintenanceMode": false
-  }
+  "settings": [
+    {
+      "id": "org-workpulse",
+      "companyName": "WorkPulse",
+      "supportEmail": "hr@workpulse.local",
+      "workStartTime": "09:00",
+      "workEndTime": "18:00",
+      "lateThresholdTime": "09:30",
+      "maxCasualLeaves": 12,
+      "maxSickLeaves": 10,
+      "maxEarnedLeaves": 15,
+      "allowUserSignup": true,
+      "allowLeaveCancel": true,
+      "autoMarkLate": true,
+      "maintenanceMode": false
+    },
+    {
+      "id": "org-acme",
+      "companyName": "Acme Corp",
+      "supportEmail": "hr@acmecorp.local",
+      "workStartTime": "10:00",
+      "workEndTime": "19:00",
+      "lateThresholdTime": "10:15",
+      "maxCasualLeaves": 10,
+      "maxSickLeaves": 8,
+      "maxEarnedLeaves": 12,
+      "allowUserSignup": false,
+      "allowLeaveCancel": true,
+      "autoMarkLate": true,
+      "maintenanceMode": false
+    }
+  ]
 }

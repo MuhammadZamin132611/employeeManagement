@@ -37,10 +37,13 @@ export interface NavItem {
 
 export interface CurrentUser {
     id?: string;
+    organizationId?: string;
     fullName: string;
     companyName?: string;
     email: string;
     role: 'ADMIN' | 'USER';
+    isActive?: boolean;
+    avatarUrl?: string;
 }
 
 export interface MenuItem {

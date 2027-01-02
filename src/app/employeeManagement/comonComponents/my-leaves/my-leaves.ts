@@ -20,7 +20,8 @@ export class MyLeaves {
   private leaveService = inject(LeaveService);
   private notification = inject(NotificationService);
   private dialogService = inject(DialogService);
-  private settingsService = inject(SettingsService)
+  private settingsService = inject(SettingsService);
+  autoMarkLate = signal<boolean>(true);
 
   currentUser = signal<CurrentUser | null>(this.getStoredUser());
   leaves = signal<LeaveRequest[]>([]);
@@ -29,6 +30,7 @@ export class MyLeaves {
   loading = signal<boolean>(true);
   showApplyForm = signal<boolean>(false);
   allowLeaveCancel = signal<boolean>(true);
+  lateThresholdTime = signal<string>('09:30');
 
   leaveTypes: LeaveType[] = [
     'Casual Leave',
@@ -79,12 +81,21 @@ export class MyLeaves {
   }
 
   private loadSettings(): void {
-    this.settingsService.getSettings().subscribe({
+    const orgId = this.currentUser()?.organizationId;
+    if (!orgId) {
+      this.autoMarkLate.set(true);
+      this.lateThresholdTime.set('09:30');
+      return;
+    }
+
+    this.settingsService.getSettingsByOrgId(orgId).subscribe({
       next: (settings) => {
-        this.allowLeaveCancel.set(settings?.allowLeaveCancel !== false);
+        this.autoMarkLate.set(settings?.autoMarkLate !== false);
+        this.lateThresholdTime.set(settings?.lateThresholdTime || '09:30');
       },
       error: () => {
-        this.allowLeaveCancel.set(true);
+        this.autoMarkLate.set(true);
+        this.lateThresholdTime.set('09:30');
       },
     });
   }

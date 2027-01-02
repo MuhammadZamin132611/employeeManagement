@@ -12,3 +12,19 @@ export interface PortalSettings {
     autoMarkLate: boolean;
     maintenanceMode: boolean;
 }
+
+export interface PortalSettings {
+    id: string;
+    companyName: string;
+    supportEmail: string;
+    workStartTime: string;
+    workEndTime: string;
+    lateThresholdTime: string;
+    maxCasualLeaves: number;
+    maxSickLeaves: number;
+    maxEarnedLeaves: number;
+    allowUserSignup: boolean;
+    allowLeaveCancel: boolean;
+    autoMarkLate: boolean;
+    maintenanceMode: boolean;
+}

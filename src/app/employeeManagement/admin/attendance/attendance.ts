@@ -30,7 +30,6 @@ export class Attendance implements OnInit {
 
   isAdmin = computed(() => this.currentUser()?.role === 'ADMIN');
 
-
   // Show Employee column and Delete action only for ADMIN
   displayedColumns = computed(() =>
     this.isAdmin()
@@ -85,7 +84,14 @@ export class Attendance implements OnInit {
   }
 
   private loadSettings(): void {
-    this.settingsService.getSettings().subscribe({
+    const orgId = this.currentUser()?.organizationId;
+    if (!orgId) {
+      this.autoMarkLate.set(true);
+      this.lateThresholdTime.set('09:30');
+      return;
+    }
+
+    this.settingsService.getSettingsByOrgId(orgId).subscribe({
       next: (settings) => {
         this.autoMarkLate.set(settings?.autoMarkLate !== false);
         this.lateThresholdTime.set(settings?.lateThresholdTime || '09:30');
