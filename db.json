@@ -63,6 +63,5 @@
     "allowLeaveCancel": true,
     "autoMarkLate": true,
     "maintenanceMode": false
-  },
-  "$schema": "./node_modules/json-server/schema.json"
+  }
 }
